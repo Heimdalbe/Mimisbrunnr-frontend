@@ -70,6 +70,7 @@
 }
 
 .admin-add-button,
+.admin-actions button,
 .admin-form button,
 .admin-table-scroll button {
   display: inline-flex;
@@ -100,18 +101,20 @@
 }
 
 .admin-form button:hover:not(:disabled),
+.admin-actions button:hover:not(:disabled),
 .admin-table-scroll button:hover:not(:disabled),
 .admin-content .admin-add-button:hover {
   filter: brightness(0.95);
 }
 
-.admin-form .admin-button-delete {
+:is(.admin-form, .admin-actions) .admin-button-delete {
   color: #ae1b1b;
   border-color: #e3bcbc;
   background: #fff4f4;
 }
 
 .admin-form button:disabled,
+.admin-actions button:disabled,
 .admin-table-scroll button:disabled {
   opacity: 0.55;
   cursor: not-allowed;
@@ -175,11 +178,16 @@
 }
 
 .admin-form > div:has(> button),
+.admin-actions,
 .admin-form .admin-roles-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem;
+}
+
+.admin-actions {
+  margin-block: 1rem;
 }
 
 .admin-form fieldset {
