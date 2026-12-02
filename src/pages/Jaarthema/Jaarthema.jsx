@@ -12,7 +12,7 @@ const Jaarthema = () => {
         </p>
         <video className="vid" controls>
           <source
-            src="https://jormungandr-data.s3.eu-west-2.amazonaws.com/Jaarthema+Video+2026-2027.mp4"
+            src="https://heimdal-website-data.s3.eu-west-2.amazonaws.com/jaarthemas/Jaarthema+26-27.mp4"
             type="video/mp4"
           />
         </video>
@@ -29,7 +29,7 @@ const Jaarthema = () => {
               <b>'25-'26</b> How To Train Your Dragon
               <video className="vid" controls>
                 <source
-                  src="https://jormungandr-data.s3.eu-west-2.amazonaws.com/Heimdal_Jaarthema_2025-2026.mp4"
+                  src="https://heimdal-website-data.s3.eu-west-2.amazonaws.com/jaarthemas/Jaarthema+25-26.mov"
                   type="video/mp4"
                 />
               </video>
@@ -38,7 +38,7 @@ const Jaarthema = () => {
               <b>'24-'25</b> Stranger Things
               <video className="vid" controls>
                 <source
-                  src="https://jormungandr-data.s3.eu-west-2.amazonaws.com/JaarthemaHeimdal2024-2025_v3.mp4"
+                  src="https://heimdal-website-data.s3.eu-west-2.amazonaws.com/jaarthemas/Jaarthema+24-25.mp4"
                   type="video/mp4"
                 />
               </video>
@@ -47,7 +47,7 @@ const Jaarthema = () => {
               <b>'23-'24</b> Pirates of the Caribbean
               <video className="vid" controls>
                 <source
-                  src="https://jormungandr-data.s3.eu-west-2.amazonaws.com/Jaarthema+filmpje+2023_24+v2.mp4"
+                  src="https://heimdal-website-data.s3.eu-west-2.amazonaws.com/jaarthemas/Jaarthema+23-24.mp4"
                   type="video/mp4"
                 />
               </video>
@@ -56,7 +56,7 @@ const Jaarthema = () => {
               <b>'22-'23</b> The Lord of the Rings
               <video className="vid" controls>
                 <source
-                  src="https://jormungandr-data.s3.eu-west-2.amazonaws.com/JaarthemaHeimdal-2223.mp4"
+                  src="https://heimdal-website-data.s3.eu-west-2.amazonaws.com/jaarthemas/Jaarthema+22-23.mp4"
                   type="video/mp4"
                 />
               </video>
