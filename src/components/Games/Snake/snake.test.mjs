@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createGame, directions, turn, step } from './snake.js';
-import { createMotion, dragonFrame } from './snakeVisual.js';
+import { bodyPoseAt, createMotion, dragonFrame } from './snakeVisual.js';
 
 const running = (width = 20, height = 16) => ({ ...createGame(width, height), status: 'running' });
 
@@ -65,7 +65,7 @@ test('pause and restart work on rectangular boards at both dimension limits', ()
   }
 });
 
-test('the leading edge of the collision cell is just in front of the nose but behind the tongue', () => {
+test('the nose extends slightly beyond the collision cell for tolerance', () => {
   const [x, y] = [6, 8];
   const nose = -0.186624 + (5387 - 4900) * 1.936 / 605;
   const tongue = -0.186624 + 1.936;
@@ -78,8 +78,21 @@ test('the leading edge of the collision cell is just in front of the nose but be
     const [, headX, headY, angle] = frame.head.match(/translate\(([^ ]+) ([^)]+)\) rotate\(([^)]+)\)/).map(Number);
     const offset = (headX - x - 0.5) * dx + (headY - y - 0.5) * dy;
     assert.equal(angle, Math.atan2(dy, dx) * 180 / Math.PI);
-    assert.ok(0.5 - (offset + nose) > 0 && 0.5 - (offset + nose) < 0.15);
+    assert.ok(offset + nose - 0.5 > 0.05 && offset + nose - 0.5 < 0.15);
     assert.ok(offset + tongue > 0.5);
+  }
+});
+
+test('the body follows a rounded quarter-circle inside a corner without an outward kink', () => {
+  const route = [[2, 1], [2, 2], [1, 2], [0, 2]];
+  const start = bodyPoseAt(route, 1.45);
+  const end = bodyPoseAt(route, 0.55);
+  assert.ok(Math.abs(start.dx - 1) < 0.001 && Math.abs(start.dy) < 0.001);
+  assert.ok(Math.abs(end.dx) < 0.001 && Math.abs(end.dy + 1) < 0.001);
+  for (let i = 0; i <= 20; i++) {
+    const point = bodyPoseAt(route, 1.45 - 0.9 * i / 20);
+    assert.ok(point.x <= 2.5 && point.y <= 2.5);
+    assert.ok(Math.abs(Math.hypot(point.x - 2.05, point.y - 2.05) - 0.45) < 0.001);
   }
 });
 
@@ -122,7 +135,7 @@ test('quick consecutive turns keep the head, neck and body continuous across gri
       const [px, py, previousAngle] = headPose(previous);
       assert.ok(Math.hypot(x - px, y - py) < 0.1);
       assert.ok(Math.abs(((angle - previousAngle + 540) % 360) - 180) < 8);
-      assert.ok(Math.abs(Math.hypot(frame.front[0] - x, frame.front[1] - y) - 1) < 0.001);
+      assert.ok(Math.abs(Math.hypot(frame.front[0] - x, frame.front[1] - y) - 0.77) < 0.001);
       assert.ok(!/NaN|Infinity/.test(frame.body + frame.belly + frame.bands));
       previous = frame;
     }

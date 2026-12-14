@@ -49,6 +49,48 @@ function poseAt(route, offset) {
   };
 }
 
+export function bodyPoseAt(route, offset) {
+  const index = Math.round(offset);
+  const [x, y] = route[index];
+  const [aheadX, aheadY] = route[index - 1];
+  const [behindX, behindY] = route[index + 1];
+  const incomingX = x - behindX, incomingY = y - behindY;
+  const outgoingX = aheadX - x, outgoingY = aheadY - y;
+  const local = offset - index;
+  const radius = 0.45;
+
+  if (Math.abs(local) >= radius || (incomingX === outgoingX && incomingY === outgoingY)) {
+    const dx = local < 0 ? outgoingX : incomingX;
+    const dy = local < 0 ? outgoingY : incomingY;
+    return { x: x + 0.5 - local * dx, y: y + 0.5 - local * dy, dx, dy };
+  }
+
+  const angle = (radius - local) / (2 * radius) * Math.PI / 2;
+  const sin = Math.sin(angle), cos = Math.cos(angle);
+  return {
+    x: x + 0.5 - incomingX * radius * (1 - sin) + outgoingX * radius * (1 - cos),
+    y: y + 0.5 - incomingY * radius * (1 - sin) + outgoingY * radius * (1 - cos),
+    dx: incomingX * cos + outgoingX * sin,
+    dy: incomingY * cos + outgoingY * sin,
+  };
+}
+
+function neckPose(head, join, t) {
+  const reach = Math.min(0.34, Math.hypot(join.x - head.x, join.y - head.y) / 3);
+  const first = { x: head.x - head.dx * reach, y: head.y - head.dy * reach };
+  const second = { x: join.x + join.dx * reach, y: join.y + join.dy * reach };
+  const u = 1 - t;
+  const dx = u * u * (head.x - first.x) + 2 * u * t * (first.x - second.x) + t * t * (second.x - join.x);
+  const dy = u * u * (head.y - first.y) + 2 * u * t * (first.y - second.y) + t * t * (second.y - join.y);
+  const length = Math.hypot(dx, dy);
+  return {
+    x: u ** 3 * head.x + 3 * u * u * t * first.x + 3 * u * t * t * second.x + t ** 3 * join.x,
+    y: u ** 3 * head.y + 3 * u * u * t * first.y + 3 * u * t * t * second.y + t ** 3 * join.y,
+    dx: length ? dx / length : join.dx,
+    dy: length ? dy / length : join.dy,
+  };
+}
+
 export function createMotion(game) {
   const { head, eating, blocked } = nextMove(game);
   const moving = (game.status === 'running' || game.status === 'paused') && !blocked;
@@ -70,11 +112,14 @@ export function dragonFrame({ route, moving, growing, length }, progress = 0) {
   const frontOffset = moving ? 1 - progress : 0;
   const tailOffset = frontOffset + length - 0.5 + Number(growing) * progress;
   const front = poseAt(route, frontOffset);
-  const neckOffset = frontOffset + 1.1;
-  const neckPoint = poseAt(route, neckOffset);
-  const angle = Math.atan2(front.y - neckPoint.y, front.x - neckPoint.x);
+  const neckOffset = frontOffset + 0.9;
+  const headingPoint = poseAt(route, frontOffset + 1.1);
+  const angle = Math.atan2(front.y - headingPoint.y, front.x - headingPoint.x);
   const dx = Math.cos(angle), dy = Math.sin(angle);
-  const head = { x: front.x - dx, y: front.y - dy, dx, dy };
+  const headReach = 0.77;
+  const head = { x: front.x - headReach * dx, y: front.y - headReach * dy, dx, dy };
+  const neckLength = 0.6;
+  const join = bodyPoseAt(route, neckOffset + neckLength);
   const neckRadius = 0.257;
   const neck = { ...head, radius: neckRadius };
   const points = [{ ...neck, x: neck.x + 0.045 * neck.dx, y: neck.y + 0.045 * neck.dy }];
@@ -89,17 +134,10 @@ export function dragonFrame({ route, moving, growing, length }, progress = 0) {
     const band = [];
     for (let j = 0; j <= divisions; j++) {
       const offset = start + (end - start) * j / divisions;
-      const point = poseAt(route, offset);
+      const point = offset - neckOffset < neckLength
+        ? neckPose(head, join, (offset - neckOffset) / neckLength)
+        : bodyPoseAt(route, offset);
       const radius = neckRadius * Math.sin(Math.min(1, (tailOffset - offset) / 1.15) * Math.PI / 2);
-      if (i === 0 && offset - neckOffset < 0.6) {
-        const blend = (offset - neckOffset) / 0.6;
-        const delta = Math.atan2(point.dy, point.dx) - angle;
-        const heading = angle + blend * Math.atan2(Math.sin(delta), Math.cos(delta));
-        point.x += (head.x - neckPoint.x) * (1 - blend) ** 2;
-        point.y += (head.y - neckPoint.y) * (1 - blend) ** 2;
-        point.dx = Math.cos(heading);
-        point.dy = Math.sin(heading);
-      }
       band.push({ ...point, radius });
     }
     points.push(...band.slice(i ? 1 : 0));
