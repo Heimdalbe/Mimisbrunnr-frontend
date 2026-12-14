@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createGame, turn, step } from './snake.js';
-import { createMotion, dragonFrame, moveMotion } from './snakeVisual.js';
+import { createGame, directions, turn, step } from './snake.js';
+import { dragonFrame } from './snakeVisual.js';
 
 const running = (width = 20, height = 16) => ({ ...createGame(width, height), status: 'running' });
 
@@ -14,16 +14,17 @@ test('food grows the dragon once and respawns on a free cell', () => {
   assert.equal(new Set(game.snake.map(String)).has(String(game.food)), false);
 });
 
-test('queued turns cannot reverse into the neck or overwrite a pending corner', () => {
-  let game = turn(running(), [-1, 0]);
-  assert.equal(game.turns.length, 0);
-  game = turn(turn(game, [0, -1]), [-1, 0]);
-  game = turn(game, [0, 1]);
-  assert.equal(game.turns.length, 2);
-  game = step(game);
-  assert.deepEqual(game.direction, [0, -1]);
-  game = step(game);
-  assert.deepEqual(game.direction, [-1, 0]);
+test('the latest legal direction applies immediately without queuing or moving into the neck', () => {
+  const game = running();
+  assert.equal(turn(game, [-1, 0]), game);
+  const up = turn(game, [0, -1]);
+  assert.deepEqual(up.direction, [0, -1]);
+  assert.equal(up.snake, game.snake);
+  assert.equal(turn(up, [-1, 0]), up);
+  const down = turn(up, [0, 1]);
+  assert.deepEqual(step(down).snake[0], [6, 9]);
+  const left = turn(step(down), [-1, 0]);
+  assert.deepEqual(step(left).snake[0], [5, 9]);
 });
 
 test('walls and the body end the round without moving outside the board', () => {
@@ -60,28 +61,34 @@ test('pause and restart work on rectangular boards at both dimension limits', ()
   }
 });
 
-test('the dragon travels through fractional positions between grid ticks', () => {
-  const game = running();
-  const next = step(game);
-  const motion = moveMotion(createMotion(game.snake), next.snake);
-  const middle = dragonFrame({ ...motion, progress: 0.5 });
-  const x = (frame) => Number(frame.head.match(/translate\(([^ ]+)/)[1]);
+test('the leading edge of the collision cell is just in front of the nose but behind the tongue', () => {
+  const [x, y] = [6, 8];
+  const nose = -0.186624 + (5387 - 4900) * 1.936 / 605;
+  const tongue = -0.186624 + 1.936;
 
-  assert.ok(Math.abs(x(middle) - x(dragonFrame(motion)) - 0.5) < 0.001);
-  assert.ok(Math.abs(x(dragonFrame({ ...motion, progress: 1 })) - x(middle) - 0.5) < 0.001);
-  assert.deepEqual(next.snake[0], [7, 8]);
+  for (const direction of Object.values(directions)) {
+    const [dx, dy] = direction;
+    const snake = [[x, y], [x - dx, y - dy], [x - 2 * dx, y - 2 * dy]];
+    const frame = dragonFrame(snake, direction);
+    const [, headX, headY, angle] = frame.head.match(/translate\(([^ ]+) ([^)]+)\) rotate\(([^)]+)\)/).map(Number);
+    const offset = (headX - x - 0.5) * dx + (headY - y - 0.5) * dy;
+    assert.equal(angle, Math.atan2(dy, dx) * 180 / Math.PI);
+    assert.ok(0.5 - (offset + nose) > 0 && 0.5 - (offset + nose) < 0.15);
+    assert.ok(offset + tongue > 0.5);
+  }
 });
 
-test('visual poses line up across growth and consecutive turns', () => {
+test('the head faces the new direction before the next grid step and the body stays drawable', () => {
   let game = running();
-  let motion = createMotion(game.snake);
 
   for (const direction of [null, null, null, null, [0, 1], [-1, 0], null, null, [0, -1], null, [1, 0]]) {
-    const next = step(turn(game, direction), () => 0);
-    const nextMotion = moveMotion(motion, next.snake);
-    assert.deepEqual(dragonFrame(nextMotion), dragonFrame({ ...motion, progress: 1 }));
-    game = next;
-    motion = nextMotion;
+    game = turn(game, direction);
+    for (const pose of [game, step(game, () => 0)]) {
+      const frame = dragonFrame(pose.snake, pose.direction);
+      assert.ok(!Object.values(frame).some((part) => /NaN|Infinity/.test(part)));
+      assert.ok(frame.head.endsWith(`rotate(${Math.atan2(pose.direction[1], pose.direction[0]) * 180 / Math.PI})`));
+    }
+    game = step(game, () => 0);
   }
 
   assert.equal(game.score, 1);

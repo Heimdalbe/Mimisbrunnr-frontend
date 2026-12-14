@@ -108,7 +108,7 @@ export default function SnakeGame() {
       onKeyDown={(event) => {
         if (directions[event.key] && running) {
           event.preventDefault();
-          changeDirection(directions[event.key]);
+          if (!event.repeat) changeDirection(directions[event.key]);
         } else if (event.code === 'Space') {
           event.preventDefault();
           if (!event.repeat) (active ? pause : start)();
@@ -126,7 +126,7 @@ export default function SnakeGame() {
           <path d="M0-.2C-.5-.5-.55.5-.15.4Q0 .34.15.4C.55.5.5-.5 0-.2" fill="#ff655b" />
           <path d="M0-.2Q-.08-.53.23-.53" fill="none" stroke="#ffdf72" strokeWidth=".09" />
         </g>}
-        <SnakeDragon snake={game.snake} status={game.status} />
+        <SnakeDragon snake={game.snake} direction={game.direction} />
       </svg>
     </div>
     <div className="snake-actions">
@@ -137,7 +137,14 @@ export default function SnakeGame() {
       <div className="snake-controls" role="group" aria-label="Richting kiezen">
         {Object.entries(directions).map(([key, direction], i) => <button key={key}
           type="button" disabled={!running} aria-label={['Omhoog', 'Rechts', 'Omlaag', 'Links'][i]}
-          onClick={() => changeDirection(direction)}>
+          onPointerDown={(event) => {
+            if (event.button !== 0) return;
+            event.preventDefault();
+            changeDirection(direction);
+          }}
+          onClick={(event) => {
+            if (event.detail === 0) changeDirection(direction);
+          }}>
           {['↑', '→', '↓', '←'][i]}
         </button>)}
       </div>

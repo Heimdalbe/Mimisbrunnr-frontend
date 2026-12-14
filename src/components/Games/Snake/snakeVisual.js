@@ -1,17 +1,3 @@
-export function createMotion(snake) {
-  const tail = snake.at(-1);
-  const beforeTail = snake.at(-2);
-  const trail = tail.map((value, axis) => 2 * value - beforeTail[axis]);
-  return { snake, trail, route: [...snake, trail], growth: 0, progress: 1 };
-}
-
-export function moveMotion(previous, snake) {
-  const growth = snake.length - previous.snake.length;
-  const trail = growth ? previous.trail : previous.snake.at(-1);
-  const route = growth ? [...snake, trail] : [...snake, trail, previous.trail];
-  return { snake, trail, route, growth, progress: 0 };
-}
-
 function poseAt(route, offset) {
   const index = Math.min(Math.floor(offset + 0.5), route.length - 1);
   const [x, y] = route[index];
@@ -32,6 +18,25 @@ function poseAt(route, offset) {
   };
 }
 
+function neckPose(start, end, t) {
+  const reach = Math.min(0.45, Math.hypot(end.x - start.x, end.y - start.y) / 3);
+  const a = start;
+  const b = { x: start.x - start.dx * reach, y: start.y - start.dy * reach };
+  const c = { x: end.x + end.dx * reach, y: end.y + end.dy * reach };
+  const d = end;
+  const u = 1 - t;
+  const dx = u * u * (a.x - b.x) + 2 * u * t * (b.x - c.x) + t * t * (c.x - d.x);
+  const dy = u * u * (a.y - b.y) + 2 * u * t * (b.y - c.y) + t * t * (c.y - d.y);
+  const length = Math.hypot(dx, dy);
+
+  return {
+    x: u ** 3 * a.x + 3 * u * u * t * b.x + 3 * u * t * t * c.x + t ** 3 * d.x,
+    y: u ** 3 * a.y + 3 * u * u * t * b.y + 3 * u * t * t * c.y + t ** 3 * d.y,
+    dx: length ? dx / length : end.dx,
+    dy: length ? dy / length : end.dy,
+  };
+}
+
 const coordinate = (value) => Math.round(value * 1000) / 1000;
 const edgePoint = ({ x, y, dx, dy, radius }, edge) =>
   `${coordinate(x - dy * radius * edge)},${coordinate(y + dx * radius * edge)}`;
@@ -42,11 +47,11 @@ function ribbon(points, inner, outer) {
   return `M${edges.join('L')}Z`;
 }
 
-export function dragonFrame({ route, snake, growth, progress }) {
-  const headOffset = 1.5 - progress;
-  const neckOffset = headOffset + 0.64;
-  const tailOffset = headOffset + snake.length - 1 - growth * (1 - progress);
-  const head = poseAt(route, neckOffset);
+export function dragonFrame(snake, direction) {
+  const [dx, dy] = direction;
+  const neckOffset = 1;
+  const tailOffset = snake.length - 0.5;
+  const head = { x: snake[0][0] + 0.5 - dx * neckOffset, y: snake[0][1] + 0.5 - dy * neckOffset, dx, dy };
   const neckRadius = 0.257;
   const neck = { ...head, x: head.x + 0.045 * head.dx, y: head.y + 0.045 * head.dy, radius: neckRadius };
   const points = [neck];
@@ -59,10 +64,12 @@ export function dragonFrame({ route, snake, growth, progress }) {
     const end = Math.min(start + bandLength, tailOffset);
     const divisions = Math.ceil((end - start) / 0.16);
     const band = [];
+    const endPose = poseAt(snake, end);
     for (let j = 0; j <= divisions; j++) {
-      const offset = start + (end - start) * j / divisions;
+      const t = j / divisions;
+      const offset = start + (end - start) * t;
       const radius = neckRadius * Math.sin(Math.min(1, (tailOffset - offset) / 1.15) * Math.PI / 2);
-      band.push({ ...poseAt(route, offset), radius });
+      band.push({ ...(i === 0 ? neckPose(head, endPose, t) : poseAt(snake, offset)), radius });
     }
     points.push(...band.slice(i ? 1 : 0));
     if (i % 2) bands.push(ribbon(band, 0, 1));
