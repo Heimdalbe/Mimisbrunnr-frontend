@@ -1,10 +1,10 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import useSWR from 'swr';
 import { Link, useLocation } from 'react-router-dom';
 import PrimaryButton from '../../Common/PrimaryButton/PrimaryButton';
 import { axios, getAll } from '../../../api';
 import { useAuth } from '../../../contexts/AuthContext';
-import { createGame, directions, snakeTick, step, turn } from './snake';
+import { createGame, directions, step, turn } from './snake';
 import SnakeDragon from './SnakeDragon';
 import './SnakeGame.css';
 
@@ -25,11 +25,7 @@ export default function SnakeGame() {
   const maximum = game.width * game.height - 3;
   const action = running ? 'Pauze' : paused ? 'Verder spelen' : finished ? 'Opnieuw spelen' : 'Start spel';
 
-  useEffect(() => {
-    if (game.status !== 'running') return;
-    const timer = setInterval(() => setGame((g) => step(g)), snakeTick);
-    return () => clearInterval(timer);
-  }, [game.status]);
+  const advance = useCallback(() => setGame((g) => step(g)), []);
 
   useEffect(() => {
     const pause = () => setGame((g) => g.status === 'running' ? { ...g, status: 'paused' } : g);
@@ -108,7 +104,7 @@ export default function SnakeGame() {
       onKeyDown={(event) => {
         if (directions[event.key] && running) {
           event.preventDefault();
-          changeDirection(directions[event.key]);
+          if (!event.repeat) changeDirection(directions[event.key]);
         } else if (event.code === 'Space') {
           event.preventDefault();
           if (!event.repeat) (active ? pause : start)();
@@ -126,7 +122,7 @@ export default function SnakeGame() {
           <path d="M0-.2C-.5-.5-.55.5-.15.4Q0 .34.15.4C.55.5.5-.5 0-.2" fill="#ff655b" />
           <path d="M0-.2Q-.08-.53.23-.53" fill="none" stroke="#ffdf72" strokeWidth=".09" />
         </g>}
-        <SnakeDragon snake={game.snake} status={game.status} />
+        <SnakeDragon game={game} onStep={advance} />
       </svg>
     </div>
     <div className="snake-actions">
@@ -137,7 +133,14 @@ export default function SnakeGame() {
       <div className="snake-controls" role="group" aria-label="Richting kiezen">
         {Object.entries(directions).map(([key, direction], i) => <button key={key}
           type="button" disabled={!running} aria-label={['Omhoog', 'Rechts', 'Omlaag', 'Links'][i]}
-          onClick={() => changeDirection(direction)}>
+          onPointerDown={(event) => {
+            if (event.button !== 0) return;
+            event.preventDefault();
+            changeDirection(direction);
+          }}
+          onClick={(event) => {
+            if (event.detail === 0) changeDirection(direction);
+          }}>
           {['↑', '→', '↓', '←'][i]}
         </button>)}
       </div>

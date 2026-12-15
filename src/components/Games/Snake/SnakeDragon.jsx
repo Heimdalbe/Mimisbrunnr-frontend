@@ -1,43 +1,46 @@
 import { useLayoutEffect, useRef } from 'react';
 import { snakeTick } from './snake';
-import { createMotion, dragonFrame, moveMotion } from './snakeVisual';
+import { createMotion, dragonFrame } from './snakeVisual';
 import headImage from './head.svg';
 
-export default function SnakeDragon({ snake, status }) {
+export default function SnakeDragon({ game, onStep }) {
+  const { snake, trail, direction, food, width, height, status } = game;
   const body = useRef(null);
   const belly = useRef(null);
   const bands = useRef(null);
   const head = useRef(null);
-  const motion = useRef(null);
+  const clock = useRef(null);
 
   useLayoutEffect(() => {
-    const previous = motion.current;
-    const continuing = previous?.status === 'running' || previous?.status === 'paused';
-    if (!previous || (snake !== previous.snake && (status === 'ready' || !continuing))) {
-      motion.current = createMotion(snake);
-    } else if (snake !== previous.snake) {
-      motion.current = moveMotion(previous, snake);
-    }
-
-    const current = motion.current;
-    current.status = status;
-    const start = performance.now() - current.progress * snakeTick;
+    const previous = clock.current;
+    const progress = previous?.snake === snake ? previous.progress : 0;
+    const running = status === 'running';
+    const now = performance.now();
+    const start = previous?.snake !== snake && previous?.status === 'running' && running
+      ? Math.max(previous.end, now - snakeTick / 8)
+      : now - progress * snakeTick;
+    const current = { snake, status, progress, end: start + snakeTick };
+    clock.current = current;
+    const motion = createMotion({ snake, trail, direction, food, width, height, status });
     let request;
 
-    const paint = (now) => {
-      if (status !== 'paused') current.progress = Math.min(1, (now - start) / snakeTick);
-      const frame = dragonFrame(current);
+    function paint(now) {
+      const progress = running ? Math.min(1, (now - start) / snakeTick) : current.progress;
+      current.progress = progress;
+      const frame = dragonFrame(motion, progress);
       body.current.setAttribute('d', frame.body);
       belly.current.setAttribute('d', frame.belly);
       bands.current.setAttribute('d', frame.bands);
       head.current.setAttribute('transform', frame.head);
 
-      if (status !== 'paused' && current.progress < 1) request = requestAnimationFrame(paint);
-    };
+      if (!running) return;
+      if (!motion.moving || progress >= 1) onStep();
+      else request = requestAnimationFrame(paint);
+    }
 
     paint(performance.now());
     return () => cancelAnimationFrame(request);
-  }, [snake, status]);
+  }, [snake, trail, direction, food, width, height, status, onStep]);
 
   return <g aria-hidden="true">
     <path ref={body} fill="#016634" />
