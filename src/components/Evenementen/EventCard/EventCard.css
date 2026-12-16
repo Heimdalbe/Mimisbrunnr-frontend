@@ -3,13 +3,18 @@
   flex: 1;
   font-style: normal;
   aspect-ratio: 8 / 10;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
   border-radius: 8px;
   position: relative;
   cursor: pointer;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.event-card > .event-card-banner {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  aspect-ratio: auto;
+  border-radius: inherit;
 }
 
 .event-card:hover {

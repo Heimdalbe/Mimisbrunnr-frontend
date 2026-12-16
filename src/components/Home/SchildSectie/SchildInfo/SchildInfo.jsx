@@ -1,3 +1,4 @@
+import LoadingImage from '../../../Common/LoadingImage/LoadingImage';
 import './SchildInfo.css';
 
 //TODO: Link achter 'lees meer' aanvullen.
@@ -5,7 +6,14 @@ import './SchildInfo.css';
 const SchildInfo = () => {
   return (
     <div className="info-section">
-      <img className="schild" src="./Schild1.webp" alt="Heimdal schild" />
+      <LoadingImage
+        className="schild"
+        src="/Schild1.webp"
+        alt="Heimdal schild"
+        width={764}
+        height={1056}
+        loading="eager"
+      />
       <div>
         <h1>Heimdal</h1>
         <p>
