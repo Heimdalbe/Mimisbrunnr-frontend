@@ -178,6 +178,12 @@
   margin-bottom: 100px;
 }
 
+.event-sponsors {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 180px));
+  gap: 20px;
+}
+
 @media (max-width: 1400px) {
   .image-event {
     width: 62%;
