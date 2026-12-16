@@ -18,10 +18,11 @@ const SponsorDetails = ({ id, name, logo, loading }) => {
 
   return (
     <>
-      <div className="sponsor-wrapper" onClick={() => setShowOverlay(true)}>
+      <div className="sponsor-wrapper">
         <div className="sponsor-img-wrapper">
-          <LoadingImage className="sponsor-logo" src={logo.url} alt={`Logo van ${name}`} loading={loading} />
+          <LoadingImage className="sponsor-logo" src={logo.url} loading={loading} />
         </div>
+        <button type="button" aria-label={name} onClick={() => setShowOverlay(true)} />
       </div>
 
       {showOverlay && createPortal(<SponsorOverlay id={id} setShowOverlay={setShowOverlay} />, document.body)}

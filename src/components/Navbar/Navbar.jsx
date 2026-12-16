@@ -66,8 +66,12 @@ const Navbar = () => {
               <a href="#footer">
                 <NavContactButton />
               </a>
-              <Link to={isAuthenticated ? '/account' : '/login'} className="user-icon">
-                <i className="fa-solid fa-circle-user"></i>
+              <Link
+                to={isAuthenticated ? '/account' : '/login'}
+                aria-label={isAuthenticated ? 'Account' : 'Inloggen'}
+                className="user-icon"
+              >
+                <i className="fa-solid fa-circle-user" aria-hidden="true"></i>
               </Link>
             </div>
           </div>
@@ -79,8 +83,12 @@ const Navbar = () => {
           </Link>
 
           <div className="nav-links">
-            <Link to={isAuthenticated ? '/account' : '/login'} className={`user-icon ${isOpen ? 'open' : ''}`}>
-              <i className="fa-solid fa-circle-user"></i>
+            <Link
+              to={isAuthenticated ? '/account' : '/login'}
+              aria-label={isAuthenticated ? 'Account' : 'Inloggen'}
+              className={`user-icon ${isOpen ? 'open' : ''}`}
+            >
+              <i className="fa-solid fa-circle-user" aria-hidden="true"></i>
             </Link>
             <NavbarHamburger isOpen={isOpen} setIsOpen={setIsOpen} />
           </div>

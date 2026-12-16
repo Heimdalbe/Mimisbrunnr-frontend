@@ -31,9 +31,9 @@ const SponsorOverlay = ({ id, setShowOverlay }) => {
           </div>
         </AsyncData>
         <div className="button-bar sponsor-overlay-actions">
-          <div className="close-button" onClick={() => setShowOverlay(false)}>
+          <button type="button" className="close-button" aria-label="Sluiten" onClick={() => setShowOverlay(false)}>
             <i className="fa-solid fa-xmark" aria-hidden="true"></i>
-          </div>
+          </button>
           {sponsor.website && (
             <SocialLink type="website" url={sponsor.website} ariaLabel={`Website van ${sponsor.name}`} />
           )}
