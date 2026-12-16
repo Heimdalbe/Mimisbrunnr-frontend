@@ -87,7 +87,7 @@ const EventDetail = () => {
                     {/* <span className="location-adress">Klein Turkije 8, 9000 Gent</span> */}
                   </div>
                 </div>
-                {event.start && event.end && (
+                {event.canAddToCalendar && (
                   <div className="icon-info">
                     <i className="fa-solid fa-link"></i>
                     <span>
