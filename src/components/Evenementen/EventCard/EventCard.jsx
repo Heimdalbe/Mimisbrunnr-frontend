@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import LoadingImage from '../../Common/LoadingImage/LoadingImage';
 import EventIcon from '../Andere/EventIcon';
 import formatTime from '../../../utils/formatTime';
 import './EventCard.css';
@@ -11,11 +12,8 @@ const EventCard = ({ id, banner, start, end, name, category, catInvisible }) => 
   const end_time = formatTime(end);
 
   return (
-    <Link
-      className="event-card"
-      style={{ backgroundImage: `url(${banner.url})` }}
-      to={`/evenementen/${id}`}
-    >
+    <Link className="event-card" to={`/evenementen/${id}`}>
+      {banner?.url && <LoadingImage className="event-card-banner" src={banner.url} />}
       {!catInvisible && <EventIcon category={category} />}
       <div className="event-info">
         <div className="date">
