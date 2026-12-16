@@ -1,3 +1,4 @@
+import { FaCircleUser } from 'react-icons/fa6';
 import { Link } from 'react-router-dom';
 import './Navbar.css';
 import NavbarHamburger from './Components/NavbarHamburger';
@@ -71,7 +72,7 @@ const Navbar = () => {
                 aria-label={isAuthenticated ? 'Account' : 'Inloggen'}
                 className="user-icon"
               >
-                <i className="fa-solid fa-circle-user" aria-hidden="true"></i>
+                <FaCircleUser aria-hidden="true" />
               </Link>
             </div>
           </div>
@@ -88,7 +89,7 @@ const Navbar = () => {
               aria-label={isAuthenticated ? 'Account' : 'Inloggen'}
               className={`user-icon ${isOpen ? 'open' : ''}`}
             >
-              <i className="fa-solid fa-circle-user" aria-hidden="true"></i>
+              <FaCircleUser aria-hidden="true" />
             </Link>
             <NavbarHamburger isOpen={isOpen} setIsOpen={setIsOpen} />
           </div>

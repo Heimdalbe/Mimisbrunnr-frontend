@@ -1,3 +1,4 @@
+import { FaAngleDown } from 'react-icons/fa6';
 import { useId, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 
@@ -28,7 +29,7 @@ const NavDropdown = ({ label, to, links }) => {
         <Link to={to} onClick={() => setOpen(false)}>{label}</Link>
         <button ref={toggle} type="button" className="nav-dropdown-toggle" aria-label={`Submenu ${label}`}
           aria-controls={submenu} aria-expanded={open} onClick={() => setOpen((previous) => !previous)}>
-          <i className="fa-solid fa-angle-down" aria-hidden="true" />
+          <FaAngleDown aria-hidden="true" />
         </button>
       </div>
 

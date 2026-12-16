@@ -1,10 +1,11 @@
+import { FaBars, FaXmark } from 'react-icons/fa6';
 import '../Navbar.css';
 
 const NavbarHamburger = ({ isOpen, setIsOpen }) => {
   return (
     <button type="button" className="hamburger-btn" aria-label="Navigatie" aria-expanded={isOpen}
       onClick={() => setIsOpen(!isOpen)}>
-      {!isOpen ? <i className="fa-solid fa-bars"></i> : <i className="fa-solid fa-xmark"></i>}
+      {isOpen ? <FaXmark aria-hidden="true" /> : <FaBars aria-hidden="true" />}
     </button>
   );
 };
