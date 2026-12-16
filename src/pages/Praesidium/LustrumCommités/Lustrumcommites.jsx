@@ -48,7 +48,7 @@ const LustrumCommites = () => {
           <h1>Lustrumcomité</h1>
           <PrimaryButton onClick={goBack} text="Ga Terug" className="go-back-button" />
           <AsyncData loading={yearsAreLoading} error={yearsError}>
-            <SelectField options={yearOptions} value={year} onChange={setYear} />
+            <SelectField ariaLabel="Academiejaar" options={yearOptions} value={year} onChange={setYear} />
           </AsyncData>
         </div>
       </div>

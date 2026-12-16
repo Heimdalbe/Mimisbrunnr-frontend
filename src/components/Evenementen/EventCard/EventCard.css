@@ -1,5 +1,7 @@
 .event-card {
+  display: block;
   flex: 1;
+  font-style: normal;
   aspect-ratio: 8 / 10;
   background-size: cover;
   background-position: center;
@@ -11,6 +13,7 @@
 }
 
 .event-card:hover {
+  text-decoration: none;
   transform: scale(1.03);
 }
 

@@ -4,9 +4,10 @@ import './Socials.css';
 const capitalize = (str) => str.charAt(0).toUpperCase() + str.slice(1);
 
 const SocialLink = ({ type, url, ariaLabel }) => {
-  const socialType = (type?.name ?? type)?.toLowerCase();
+  const name = typeof type === 'string' ? type : type?.name;
+  const socialType = name?.trim().toLowerCase() || 'website';
 
-  const iconName = `Fa${capitalize(socialType ?? '')}`;
+  const iconName = `Fa${capitalize(socialType)}`;
 
   const IconComponent = FaIcons[iconName] ?? FaIcons.FaGlobe;
 
@@ -16,9 +17,9 @@ const SocialLink = ({ type, url, ariaLabel }) => {
       className="social-link"
       target="_blank"
       rel="noreferrer"
-      aria-label={ariaLabel ?? capitalize(socialType ?? 'website')}
+      aria-label={ariaLabel?.trim() || capitalize(socialType)}
     >
-      <IconComponent />
+      <IconComponent aria-hidden="true" />
     </a>
   );
 };

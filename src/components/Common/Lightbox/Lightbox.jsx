@@ -30,6 +30,8 @@ const LightBox = ({ images = [], activeIndex, setActiveIndex }) => {
 
   return <div className="lightbox" onClick={() => setActiveIndex(null)}>
     <button
+      type="button"
+      aria-label="Sluiten"
       className="lightbox-close"
       onClick={(e) => {
         e.stopPropagation();
@@ -40,6 +42,8 @@ const LightBox = ({ images = [], activeIndex, setActiveIndex }) => {
     </button>
     <div className="navigate-buttons">
       <button
+        type="button"
+        aria-label="Vorige foto"
         onClick={(e) => {
           e.stopPropagation();
           setActiveIndex((activeIndex - 1 + images.length) % images.length);
@@ -48,6 +52,8 @@ const LightBox = ({ images = [], activeIndex, setActiveIndex }) => {
         <i className="fa-solid fa-angle-left"></i>
       </button>
       <button
+        type="button"
+        aria-label="Volgende foto"
         onClick={(e) => {
           e.stopPropagation();
           setActiveIndex((activeIndex + 1) % images.length);
