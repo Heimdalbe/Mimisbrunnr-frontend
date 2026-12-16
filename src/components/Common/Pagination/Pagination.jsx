@@ -31,12 +31,20 @@ function getPagination(page, totalPages) {
 const Pagination = ({ page, totalPages, onPageChange }) => {
   return (
     <div className="pagination">
-      <button disabled={page <= 1} className="first-page" onClick={() => onPageChange(page - 1)}>
+      <button
+        type="button"
+        aria-label="Vorige pagina"
+        disabled={page <= 1}
+        className="first-page"
+        onClick={() => onPageChange(page - 1)}
+      >
         <FiChevronLeft />
       </button>
       {getPagination(page, totalPages).map((p, i) => (
         <button
           key={i}
+          type="button"
+          aria-current={p == page ? 'page' : undefined}
           className={p == page ? 'current-page' : ''}
           disabled={p == elipse || p == undefined}
           onClick={() => onPageChange(p)}
@@ -44,7 +52,13 @@ const Pagination = ({ page, totalPages, onPageChange }) => {
           {p}
         </button>
       ))}
-      <button disabled={page >= totalPages} className="last-page" onClick={() => onPageChange(page + 1)}>
+      <button
+        type="button"
+        aria-label="Volgende pagina"
+        disabled={page >= totalPages}
+        className="last-page"
+        onClick={() => onPageChange(page + 1)}
+      >
         <FiChevronRight />
       </button>
     </div>
