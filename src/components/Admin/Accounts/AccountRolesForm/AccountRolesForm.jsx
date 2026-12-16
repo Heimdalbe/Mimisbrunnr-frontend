@@ -14,6 +14,7 @@ const descriptions = {
   EventEditor: 'Evenementen beheren.',
   MediaEditor: 'Albums en afbeeldingen beheren.',
   SponsorEditor: 'Sponsors beheren.',
+  Kiescomite: 'Verkiezingen beheren.',
 };
 
 const AccountRolesForm = ({ account, assigned, available, onSaved }) => {
@@ -28,9 +29,9 @@ const AccountRolesForm = ({ account, assigned, available, onSaved }) => {
   function toggle(role) {
     setSaved(false);
     setError('');
-    setSelected((previous) => previous.includes(role)
-      ? previous.filter((name) => name !== role)
-      : [...previous, role]);
+    setSelected((previous) =>
+      previous.includes(role) ? previous.filter((name) => name !== role) : [...previous, role]
+    );
   }
 
   function reset() {
@@ -60,7 +61,9 @@ const AccountRolesForm = ({ account, assigned, available, onSaved }) => {
 
   return (
     <form className="admin-form admin-roles-form" onSubmit={submit}>
-      <p><strong>{account.name}</strong> — {account.email}</p>
+      <p>
+        <strong>{account.name}</strong> — {account.email}
+      </p>
       <p>Selecteer alle rollen voor dit account. Uitgevinkte rollen worden bij het opslaan verwijderd.</p>
       <fieldset disabled={saving}>
         <legend>Rollen</legend>
@@ -87,7 +90,9 @@ const AccountRolesForm = ({ account, assigned, available, onSaved }) => {
       {saved && <p role="status">Rollen opgeslagen.</p>}
       <div className="admin-roles-actions">
         <Link to="/admin/accounts">Terug naar accounts</Link>
-        <button type="button" onClick={reset} disabled={saving || !changed}>Herstellen</button>
+        <button type="button" onClick={reset} disabled={saving || !changed}>
+          Herstellen
+        </button>
         <button type="submit" disabled={saving || !changed || available.length === 0}>
           {saving ? 'Opslaan...' : 'Rollen opslaan'}
         </button>

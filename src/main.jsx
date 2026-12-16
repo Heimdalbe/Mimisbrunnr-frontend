@@ -70,6 +70,14 @@ import AdminAccounts from './pages/Admin/Accounts/AdminAccounts.jsx';
 import AdminEditAccount from './pages/Admin/Accounts/AdminEditAccount.jsx';
 import AdminEditPassword from './pages/Admin/Accounts/AdminEditPassword.jsx';
 import AdminAccountRoles from './pages/Admin/Accounts/AdminAccountRoles.jsx';
+import Verkiezingen from './pages/Verkiezingsmodule/Verkiezingen/Verkiezingen';
+import Verkiezing from './pages/Verkiezingsmodule/Verkiezingen/Verkiezing';
+import Ronde from './pages/Verkiezingsmodule/Rondes/Ronde';
+import Stem from './pages/Verkiezingsmodule/Rondes/Stem';
+import AdminVerkiezingen from './pages/Admin/Verkiezingen/AdminVerkiezingen';
+import AdminVerkiezing from './pages/Admin/Verkiezingen/AdminVerkiezing';
+import AdminRonde from './pages/Admin/Verkiezingen/AdminRonde';
+import AdminStemmers from './pages/Admin/Verkiezingen/AdminStemmers';
 
 const router = createBrowserRouter([
   {
@@ -111,6 +119,73 @@ const router = createBrowserRouter([
       { path: '/account', Component: Account },
       { path: '/account/password-reset', Component: PasswordReset },
       { path: '/register', Component: Registreer },
+
+      {
+        path: '/verkiezingen',
+        element: (
+          <ProtectedRoute roles={['Feut', 'Schacht', 'Commilitones']}>
+            <Verkiezingen />
+          </ProtectedRoute>
+        ),
+      },
+      {
+        path: '/verkiezingen/:verkiezingId',
+        element: (
+          <ProtectedRoute roles={['Feut', 'Schacht', 'Commilitones']}>
+            <Verkiezing />
+          </ProtectedRoute>
+        ),
+      },
+      {
+        path: '/verkiezingen/:verkiezingId/rondes/:rondeId',
+        element: (
+          <ProtectedRoute roles={['Feut', 'Schacht', 'Commilitones']}>
+            <Ronde />
+          </ProtectedRoute>
+        ),
+      },
+      {
+        path: '/verkiezingen/:verkiezingId/rondes/:rondeId/functies/:functieId/stem',
+        element: (
+          <ProtectedRoute roles={['Feut', 'Schacht', 'Commilitones']}>
+            <Stem />
+          </ProtectedRoute>
+        ),
+      },
+
+      // Verkiezingen — Kiescomite
+      {
+        path: '/admin/verkiezingen',
+        element: (
+          <ProtectedRoute roles="Kiescomite">
+            <AdminVerkiezingen />
+          </ProtectedRoute>
+        ),
+      },
+      {
+        path: '/admin/verkiezingen/:verkiezingId',
+        element: (
+          <ProtectedRoute roles="Kiescomite">
+            <AdminVerkiezing />
+          </ProtectedRoute>
+        ),
+      },
+      {
+        path: '/admin/verkiezingen/:verkiezingId/rondes/:rondeId',
+        element: (
+          <ProtectedRoute roles="Kiescomite">
+            <AdminRonde />
+          </ProtectedRoute>
+        ),
+      },
+      {
+        path: '/admin/verkiezingen/:verkiezingId/stemmers',
+        element: (
+          <ProtectedRoute roles="Kiescomite">
+            <AdminStemmers />
+          </ProtectedRoute>
+        ),
+      },
 
       { path: '/login', Component: Login },
       { path: '/unauthorized', Component: Unauthorized },
@@ -460,5 +535,5 @@ createRoot(document.getElementById('root')).render(
     <AuthProvider>
       <RouterProvider router={router} />
     </AuthProvider>
-  </StrictMode>,
+  </StrictMode>
 );

@@ -23,6 +23,11 @@ const Account = () => {
     navigate('/login');
   };
 
+  const roles = user?.roles ?? [];
+  const hasAccessToAdmin = ['Hmdl', 'EventEditor', 'MediaEditor', 'SponsorEditor'].some((r) => roles.includes(r));
+  const hasAccessToVerkiezingen = ['Commilitones', 'Schacht', 'Feut'].some((r) => roles.includes(r));
+  const hasAccessToVerkiezingenAdmin = ['Hmdl', 'Kiescomite'].some((r) => roles.includes(r));
+
   if (isAuthenticated) {
     return (
       <div className="container-sm-tm account-page">
@@ -40,7 +45,17 @@ const Account = () => {
           </p>
 
           {logoutError && <p className="error-message">{logoutError}</p>}
-          <PrimaryButton text="Uitloggen" isLight={true} isDisabled={false} onClick={handleLogout} />
+
+          <div className="account-page-bottom-buttons">
+            <PrimaryButton text="Uitloggen" isLight={true} isDisabled={false} onClick={handleLogout} />
+            {hasAccessToVerkiezingen && (
+              <PrimaryButton text="Verkiezingen" isLight={false} isDisabled={false} to={'/verkiezingen'} />
+            )}
+            {hasAccessToAdmin && <PrimaryButton text="Admin Pagina" isLight={false} isDisabled={false} to={'/admin'} />}
+            {hasAccessToVerkiezingenAdmin && (
+              <PrimaryButton text="Verkiezingen Admin" isLight={false} isDisabled={false} to={'/admin/verkiezingen'} />
+            )}
+          </div>
         </div>
       </div>
     );

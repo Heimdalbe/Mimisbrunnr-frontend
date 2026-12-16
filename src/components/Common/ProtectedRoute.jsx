@@ -1,8 +1,6 @@
 import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 
-// Accepts either a single `role` string or a `roles` array.
-// Users with the Hmdl role always pass, regardless of what's required.
 const ProtectedRoute = ({ children, role, roles }) => {
   const { isAuthenticated, loading, user } = useAuth();
   const location = useLocation();

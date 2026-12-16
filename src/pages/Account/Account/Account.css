@@ -1,3 +1,15 @@
 .account-page button {
   margin-bottom: 20px;
+  margin-right: 10px;
+}
+.account-page .account-page-bottom-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.account-page .account-page-bottom-buttons > * {
+  margin: 0;
 }
