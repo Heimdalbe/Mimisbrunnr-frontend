@@ -9,7 +9,7 @@ import './EventDetail.css';
 import useSWR from 'swr';
 import { axios, getAll } from '../../../api';
 import AsyncData from '../../../components/Common/AsyncData/AsyncData';
-import SponsorList from '../../../components/Home/SponsorSectie/Sponsors/SponsorList';
+import SponsorDetails from '../../../components/Sponsors/SponsorDetails/SponsorDetails';
 import EventIcon from '../../../components/Evenementen/Andere/EventIcon';
 import Breadcrumbs from '../../../components/Breadcrumbs/Breadcrumbs';
 import { eventAudienceLabel } from '../../../constants/eventAudiences';
@@ -134,7 +134,11 @@ const EventDetail = () => {
             <div className="sponsor-section">
               <h1>Sponsors</h1>
               <p>Met dank aan onze sponsors :</p>
-              <SponsorList sponsors={event.sponsors} />
+              <div className="event-sponsors">
+                {event.sponsors.map((sponsor) => (
+                  <SponsorDetails key={sponsor.id} id={sponsor.id} name={sponsor.name} logo={sponsor.logo} />
+                ))}
+              </div>
             </div>
           )}
         </AsyncData>
