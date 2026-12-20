@@ -1,3 +1,4 @@
+import { FaDisplay, FaGamepad, FaHandSpock, FaPaintbrush } from 'react-icons/fa6';
 import { useState, useEffect } from 'react';
 import KarakteristiekList from './KarakteristiekList/KarakteristiekList';
 import './KarakteristiekenSectie.css';
@@ -5,25 +6,25 @@ import './KarakteristiekenSectie.css';
 const characteristics = [
   {
     id: 1,
-    iconClass: 'fa-solid fa-display',
+    icon: <FaDisplay aria-hidden="true" />,
     name: 'TI HOGENT',
     text: 'Officiële studentenvereniging van toegepaste informatica aan de HOGENT.',
   },
   {
     id: 2,
-    iconClass: 'fa-solid fa-hand-spock',
+    icon: <FaHandSpock aria-hidden="true" />,
     name: 'GEEKS',
     text: 'Hello there! These are the people you are looking for.',
   },
   {
     id: 3,
-    iconClass: 'fa-solid fa-gamepad',
+    icon: <FaGamepad aria-hidden="true" />,
     name: 'GAMERS',
     text: 'Van een potje Counter Strike tot een ronde Mario Kart. Er staat gegarandeerd iemand paraat om te joinen.',
   },
   {
     id: 4,
-    iconClass: 'fa-solid fa-paintbrush',
+    icon: <FaPaintbrush aria-hidden="true" />,
     name: 'JAARTHEMA',
     text: 'Jaarlijks staan onze events in het teken van een nieuw uitgekozen pop culture thema.',
   },

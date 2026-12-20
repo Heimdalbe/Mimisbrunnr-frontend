@@ -111,7 +111,7 @@
   border: none;
 }
 
-.nav-dropdown-label .nav-dropdown-toggle i {
+.nav-dropdown-label .nav-dropdown-toggle svg {
   color: var(--green);
   font-size: 1.1rem;
 }
@@ -128,7 +128,7 @@
   display: none;
 }
 
-.navbar-mobile i {
+.navbar-mobile :is(.user-icon, .hamburger-btn) svg {
   font-size: 1.7rem;
 }
 
@@ -171,7 +171,7 @@
 }
 
 @media (min-width: 1029px) {
-  .nav-dropdown.open .nav-dropdown-label i {
+  .nav-dropdown.open .nav-dropdown-label svg {
     transform: rotate(180deg);
     transition: 0.3s ease;
   }
@@ -340,7 +340,7 @@
     justify-content: space-between;
   }
 
-  .nav-dropdown.open .nav-dropdown-toggle i {
+  .nav-dropdown.open .nav-dropdown-toggle svg {
     transform: rotate(180deg);
     transition: 0.3s ease;
   }

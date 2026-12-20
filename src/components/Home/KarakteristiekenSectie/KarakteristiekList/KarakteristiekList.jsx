@@ -42,7 +42,7 @@ const KarakteristiekList = ({ characteristics, activeIndex }) => {
           }}
         >
           <KarakteristiekCard
-            iconClass={ch.iconClass}
+            icon={ch.icon}
             name={ch.name}
             text={ch.text}
             isActive={activeIndex === index}
