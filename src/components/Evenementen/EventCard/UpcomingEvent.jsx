@@ -5,21 +5,21 @@ import Countdown from '../Andere/Countdown';
 import useSWR from 'swr';
 import { getAll } from '../../../api';
 import AsyncData from '../../Common/AsyncData/AsyncData';
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import Markdown from 'react-markdown';
 
 const UpcomingEvent = ({ id }) => {
   const { data: event = {}, error: eventError, isLoading: eventIsLoading } = useSWR(`events/pub/${id}`, getAll);
   var date = new Date(event.start);
-  const navigate = useNavigate();
+  const eventPath = `/evenementen/${id}`;
 
   return (
-    <div className="event-wrapper" onClick={() => navigate(`/evenementen/${id}`)}>
+    <div className="event-wrapper">
       <AsyncData error={eventError} loading={eventIsLoading}>
         <div className="event-info-section">
           <div>
             <div className="title-and-icon">
-              <h1>{event.name}</h1>
+              <h1><Link className="upcoming-event-link" to={eventPath}>{event.name}</Link></h1>
               <EventIcon category={event.category} />
             </div>
             <h2 className="location">{event.location}</h2>
@@ -29,9 +29,9 @@ const UpcomingEvent = ({ id }) => {
                   {event.description}
                 </Markdown>
               </div>
-              <a href={`/evenementen/${id}#beschrijving`} onClick={(clickEvent) => clickEvent.stopPropagation()}>
+              <Link className="upcoming-description-link" to={`${eventPath}#beschrijving`}>
                 Lees meer...
-              </a>
+              </Link>
             </div>
           </div>
           <Countdown date={date} />

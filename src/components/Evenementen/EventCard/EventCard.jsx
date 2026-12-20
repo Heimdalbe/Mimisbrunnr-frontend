@@ -1,10 +1,9 @@
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import EventIcon from '../Andere/EventIcon';
 import formatTime from '../../../utils/formatTime';
 import './EventCard.css';
 
 const EventCard = ({ id, banner, start, end, name, category, catInvisible }) => {
-  const navigate = useNavigate();
   const date = new Date(start);
   const day = date.getDate().toString().padStart(2, '0');
   const month = date.toLocaleString('nl-BE', { month: 'long' }).slice(0, 3);
@@ -12,10 +11,10 @@ const EventCard = ({ id, banner, start, end, name, category, catInvisible }) => 
   const end_time = formatTime(end);
 
   return (
-    <div
+    <Link
       className="event-card"
       style={{ backgroundImage: `url(${banner.url})` }}
-      onClick={() => navigate(`/evenementen/${id}`)}
+      to={`/evenementen/${id}`}
     >
       {!catInvisible && <EventIcon category={category} />}
       <div className="event-info">
@@ -29,7 +28,7 @@ const EventCard = ({ id, banner, start, end, name, category, catInvisible }) => 
           <p className="footnote">{`${start_time} - ${end_time}`}</p>
         </div>
       </div>
-    </div>
+    </Link>
   );
 };
 

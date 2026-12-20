@@ -39,7 +39,7 @@ const Login = () => {
         <form className="login-form" onSubmit={handleSubmit}>
           {error && <p className="error-message">{error}</p>}
           <div>
-            <label>Email</label>
+            <label htmlFor="email">Email</label>
             <input
               id="email"
               type="email"
@@ -50,7 +50,7 @@ const Login = () => {
             />
           </div>
           <div>
-            <label>Wachtwoord</label>
+            <label htmlFor="password">Wachtwoord</label>
             <input
               id="password"
               type="password"

@@ -14,32 +14,9 @@
   color: var(--black);
 }
 
-.select-wrapper select {
-  width: 20%;
-}
-
 .select-wrapper .select-field {
-  width: -webkit-fill-available;
+  width: 100%;
   margin-bottom: 50px;
   border: none;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
-}
-
-.select-wrapper .dropdown {
-  width: fit-content;
-}
-
-.select-wrapper .dropdown-select i {
-  color: var(--green);
-  margin-left: 15px;
-  font-size: 1rem;
-}
-
-.select-wrapper .dropdown-list {
-  width: max-content;
-  min-width: 100%;
-}
-
-.select-wrapper .dropdown-list__item {
-  white-space: nowrap;
 }

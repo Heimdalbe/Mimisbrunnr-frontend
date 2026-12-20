@@ -41,7 +41,12 @@ const Praesidium = () => {
       <div className="container-sm-tm praesidium-sectie">
         <h1>Praesidium</h1>
         <AsyncData loading={yearsAreLoading} error={yearsError}>
-          <SelectField options={yearOptions} value={year} onChange={(value) => setSearchParams({ year: value })} />
+          <SelectField
+            ariaLabel="Academiejaar"
+            options={yearOptions}
+            value={year}
+            onChange={(value) => setSearchParams({ year: value })}
+          />
         </AsyncData>
       </div>
       <div className="container-sm-bm">
