@@ -9,9 +9,11 @@
   z-index: 50;
 }
 
-.schild {
-  max-width: 40%;
-  max-height: 400px;
+.info-section .schild {
+  width: min(40%, 289.4px);
+  flex-shrink: 0;
+  object-fit: contain;
+  background: transparent;
 }
 
 .info-section h1 {
@@ -43,15 +45,14 @@
     margin-left: 0px;
   }
 
-  .info-section div {
+  .info-section > div:not(.schild) {
     display: flex;
     flex-direction: column;
     align-items: center;
   }
 
-  .schild {
-    max-width: 60%;
-    max-height: auto;
+  .info-section .schild {
+    width: min(60%, 289.4px);
   }
 
   .info-section h1 {
