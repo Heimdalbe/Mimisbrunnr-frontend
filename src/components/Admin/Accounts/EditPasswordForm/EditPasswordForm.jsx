@@ -42,7 +42,7 @@ const EditPasswordForm = ({ account = {} }) => {
       password: formData.newPassword,
     });
 
-    navigate('/admin/accounts');
+    navigate('/hmdl/accounts');
   }
 
   return (

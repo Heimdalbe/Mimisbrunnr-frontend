@@ -5,7 +5,7 @@ import AsyncData from '../../../components/Common/AsyncData/AsyncData';
 const AdminNewAlbum = () => {
   return (
     <div className="admin-page">
-      <Breadcrumbs children={[{ link: 'admin' }, { link: 'albums' }, { link: 'new', isLast: true }]} />
+      <Breadcrumbs children={[{ link: 'hmdl' }, { link: 'albums' }, { link: 'new', isLast: true }]} />
 
       <h1>Album Toevoegen</h1>
       <AlbumForm action={'post'} />

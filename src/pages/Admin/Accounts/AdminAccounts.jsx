@@ -9,7 +9,7 @@ const AdminAccounts = () => {
 
   return (
     <div className="admin-page">
-      <Breadcrumbs children={[{ link: 'admin' }, { link: 'accounts', isLast: true }]} />
+      <Breadcrumbs children={[{ link: 'hmdl' }, { link: 'accounts', isLast: true }]} />
       <AsyncData loading={isLoading} error={error}>
         <div className="admin-table-scroll" role="region" aria-label="Overzicht" tabIndex={0}>
           <AccountsTable accounts={data.accounts} />

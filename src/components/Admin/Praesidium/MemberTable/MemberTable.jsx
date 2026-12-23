@@ -26,16 +26,16 @@ const PraesidiumMemberTable = ({ members, hasYear = true, hasRole = false }) => 
             )}
             {hasRole && (
               <td>
-                <Link to={`/admin/functies/${m.role?.id}`}>{m.role?.name}</Link>
+                <Link to={`/hmdl/functies/${m.role?.id}`}>{m.role?.name}</Link>
               </td>
             )}
             <td>
-              <Link to={`/admin/ledengegevens/${m.member?.id}`}>
+              <Link to={`/hmdl/ledengegevens/${m.member?.id}`}>
                 {m.member?.firstName} {m.member?.lastName}
               </Link>
             </td>
             <td>
-              <Link to={`/admin/ledengegevens/${m.member?.id}/socials`}>Socials</Link>
+              <Link to={`/hmdl/ledengegevens/${m.member?.id}/socials`}>Socials</Link>
             </td>
           </tr>
         ))}

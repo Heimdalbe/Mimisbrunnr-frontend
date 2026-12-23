@@ -14,7 +14,7 @@ const AdminEditPraesidiumMember = () => {
       <AsyncData loading={isLoading} error={error}>
         <Breadcrumbs
           children={[
-            { link: 'admin' },
+            { link: 'hmdl' },
             { link: 'praesidiumleden' },
             { link: `${member.role?.name}(${member.year}-${member.year + 1})`, isLast: true },
           ]}

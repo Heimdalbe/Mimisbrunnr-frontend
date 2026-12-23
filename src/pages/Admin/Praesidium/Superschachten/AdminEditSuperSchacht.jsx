@@ -14,7 +14,7 @@ const AdminEditSuperSchacht = () => {
       <AsyncData loading={isLoading} error={error}>
         <Breadcrumbs
           children={[
-            { link: 'admin' },
+            { link: 'hmdl' },
             { link: 'superschachten' },
             { link: `${member.year}-${member.year + 1}`, isLast: true },
           ]}

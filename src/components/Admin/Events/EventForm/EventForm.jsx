@@ -84,7 +84,7 @@ const EventForm = ({ id = undefined, event = {} }) => {
         allowedRoles: formData.accessibility === 'OPEN' ? [] : formData.allowedRoles,
         url: formData.url || 'https://heimdal.be',
       });
-      navigate('/admin/events');
+      navigate('/hmdl/events');
     } catch (failure) {
       const messages = failure.response?.data?.validationErrors?.map((item) => item.errorMessage);
       setError(messages?.join(' ') || 'Evenement opslaan mislukt. Probeer het opnieuw.');
@@ -95,7 +95,7 @@ const EventForm = ({ id = undefined, event = {} }) => {
     if (!window.confirm('Are you sure you want to delete this event?')) return;
 
     await handleDelete(id);
-    navigate('/admin/events');
+    navigate('/hmdl/events');
   }
 
   return (
@@ -130,7 +130,11 @@ const EventForm = ({ id = undefined, event = {} }) => {
           disabled={isMutating}
         />
       )}
-      {error && <p className="error-message" role="alert">{error}</p>}
+      {error && (
+        <p className="error-message" role="alert">
+          {error}
+        </p>
+      )}
 
       <label>
         Locatie
@@ -158,8 +162,13 @@ const EventForm = ({ id = undefined, event = {} }) => {
 
       <label>
         Beschrijving
-        <textarea name="description" value={formData.description} onChange={handleChange} required
-          aria-describedby="event-description-help" />
+        <textarea
+          name="description"
+          value={formData.description}
+          onChange={handleChange}
+          required
+          aria-describedby="event-description-help"
+        />
         <small id="event-description-help">Markdown kan, bijvoorbeeld **vet** of een lijst met streepjes.</small>
       </label>
 

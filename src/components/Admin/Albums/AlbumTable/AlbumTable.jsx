@@ -16,12 +16,12 @@ const AlbumTable = ({ albums }) => {
         {albums.map((a) => (
           <tr>
             <td>
-              <Link to={`/admin/albums/${a.id}`}>{a.name}</Link>
+              <Link to={`/hmdl/albums/${a.id}`}>{a.name}</Link>
             </td>
             <td>{a.date}</td>
             <td>{a.published ? <FaCheck /> : <FaXmark />}</td>
             <td>
-              <Link to={`/admin/albums/${a.id}/images`}>Afbeeldingen</Link>
+              <Link to={`/hmdl/albums/${a.id}/images`}>Afbeeldingen</Link>
             </td>
           </tr>
         ))}

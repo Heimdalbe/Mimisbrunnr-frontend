@@ -10,8 +10,10 @@ const AdminAlbums = () => {
 
   return (
     <div className="admin-page">
-      <Breadcrumbs children={[{ link: 'admin' }, { link: 'albums', isLast: true }]} />
-      <Link className="admin-add-button" to={'/admin/albums/new'}>Toevoegen</Link>
+      <Breadcrumbs children={[{ link: 'hmdl' }, { link: 'albums', isLast: true }]} />
+      <Link className="admin-add-button" to={'/hmdl/albums/new'}>
+        Toevoegen
+      </Link>
       <AsyncData loading={isLoading} error={error}>
         <div className="admin-table-scroll" role="region" aria-label="Overzicht" tabIndex={0}>
           <AlbumTable albums={data.albums} />

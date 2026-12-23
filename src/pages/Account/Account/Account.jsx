@@ -51,9 +51,9 @@ const Account = () => {
             {hasAccessToVerkiezingen && (
               <PrimaryButton text="Verkiezingen" isLight={false} isDisabled={false} to={'/verkiezingen'} />
             )}
-            {hasAccessToAdmin && <PrimaryButton text="Admin Pagina" isLight={false} isDisabled={false} to={'/admin'} />}
+            {hasAccessToAdmin && <PrimaryButton text="Admin Pagina" isLight={false} isDisabled={false} to={'/hmdl'} />}
             {hasAccessToVerkiezingenAdmin && (
-              <PrimaryButton text="Verkiezingen Admin" isLight={false} isDisabled={false} to={'/admin/verkiezingen'} />
+              <PrimaryButton text="Verkiezingen Admin" isLight={false} isDisabled={false} to={'/hmdl/verkiezingen'} />
             )}
           </div>
         </div>

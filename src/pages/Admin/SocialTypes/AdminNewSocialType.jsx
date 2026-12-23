@@ -4,7 +4,7 @@ import SocialTypesForm from '../../../components/Admin/SocialTypes/SocialTypesFo
 const AdminNewSocialType = () => {
   return (
     <div className="admin-page">
-      <Breadcrumbs children={[{ link: 'admin' }, { link: 'socialtypes' }, { link: 'new', isLast: true }]} />
+      <Breadcrumbs children={[{ link: 'hmdl' }, { link: 'socialtypes' }, { link: 'new', isLast: true }]} />
 
       <h1>Social Type Toevoegen</h1>
       <SocialTypesForm action={'post'} />

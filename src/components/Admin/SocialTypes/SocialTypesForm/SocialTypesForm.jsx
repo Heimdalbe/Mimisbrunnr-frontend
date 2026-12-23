@@ -39,14 +39,14 @@ const SocialTypesForm = ({ id = undefined, socialtype = {} }) => {
       ...formData,
     });
 
-    navigate('/admin/socialtypes');
+    navigate('/hmdl/socialtypes');
   }
 
   async function onDelete() {
     if (!window.confirm('Are you sure you want to delete this social type?')) return;
 
     await handleDelete(id);
-    navigate('/admin/socialtypes');
+    navigate('/hmdl/socialtypes');
   }
 
   return (

@@ -14,7 +14,7 @@ const AdminEditLustrumMember = () => {
       <AsyncData loading={isLoading} error={error}>
         <Breadcrumbs
           children={[
-            { link: 'admin' },
+            { link: 'hmdl' },
             { link: 'lustrumleden' },
             {
               link: `${member.member?.firstName} ${member.member?.lastName}(${member.year}-${member.year + 1})`,

@@ -49,14 +49,14 @@ const AlbumForm = ({ id = undefined, album = {} }) => {
       coverImageUrl: coverImage.trim() || null,
     });
 
-    navigate('/admin/albums');
+    navigate('/hmdl/albums');
   }
 
   async function onDelete() {
     if (!window.confirm('Are you sure you want to delete this album?')) return;
 
     await handleDelete(id);
-    navigate('/admin/albums');
+    navigate('/hmdl/albums');
   }
 
   return (

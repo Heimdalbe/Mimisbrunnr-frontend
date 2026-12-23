@@ -155,7 +155,7 @@ const router = createBrowserRouter([
 
       // Verkiezingen — Kiescomite
       {
-        path: '/admin/verkiezingen',
+        path: '/hmdl/verkiezingen',
         element: (
           <ProtectedRoute roles="Kiescomite">
             <AdminVerkiezingen />
@@ -163,7 +163,7 @@ const router = createBrowserRouter([
         ),
       },
       {
-        path: '/admin/verkiezingen/:verkiezingId',
+        path: '/hmdl/verkiezingen/:verkiezingId',
         element: (
           <ProtectedRoute roles="Kiescomite">
             <AdminVerkiezing />
@@ -171,7 +171,7 @@ const router = createBrowserRouter([
         ),
       },
       {
-        path: '/admin/verkiezingen/:verkiezingId/rondes/:rondeId',
+        path: '/hmdl/verkiezingen/:verkiezingId/rondes/:rondeId',
         element: (
           <ProtectedRoute roles="Kiescomite">
             <AdminRonde />
@@ -179,7 +179,7 @@ const router = createBrowserRouter([
         ),
       },
       {
-        path: '/admin/verkiezingen/:verkiezingId/stemmers',
+        path: '/hmdl/verkiezingen/:verkiezingId/stemmers',
         element: (
           <ProtectedRoute roles="Kiescomite">
             <AdminStemmers />
@@ -196,7 +196,7 @@ const router = createBrowserRouter([
     element: <AdminLayout />,
     children: [
       {
-        path: '/admin/',
+        path: '/hmdl/',
         element: (
           <ProtectedRoute roles={['EventEditor', 'MediaEditor', 'SponsorEditor']}>
             <AdminHome />
@@ -206,7 +206,7 @@ const router = createBrowserRouter([
 
       // Accounts — Hmdl only
       {
-        path: '/admin/lidgeld',
+        path: '/hmdl/lidgeld',
         element: (
           <ProtectedRoute role="Hmdl">
             <AdminMembershipFees />
@@ -214,7 +214,7 @@ const router = createBrowserRouter([
         ),
       },
       {
-        path: '/admin/accounts',
+        path: '/hmdl/accounts',
         element: (
           <ProtectedRoute role="Hmdl">
             <AdminAccounts />
@@ -222,7 +222,7 @@ const router = createBrowserRouter([
         ),
       },
       {
-        path: '/admin/accounts/:id',
+        path: '/hmdl/accounts/:id',
         element: (
           <ProtectedRoute role="Hmdl">
             <AdminEditAccount />
@@ -230,7 +230,7 @@ const router = createBrowserRouter([
         ),
       },
       {
-        path: '/admin/accounts/:id/password',
+        path: '/hmdl/accounts/:id/password',
         element: (
           <ProtectedRoute role="Hmdl">
             <AdminEditPassword />
@@ -239,7 +239,7 @@ const router = createBrowserRouter([
       },
 
       {
-        path: '/admin/accounts/:id/roles',
+        path: '/hmdl/accounts/:id/roles',
         element: (
           <ProtectedRoute role="Hmdl">
             <AdminAccountRoles />
@@ -249,7 +249,7 @@ const router = createBrowserRouter([
 
       // Albums — MediaEditor
       {
-        path: '/admin/albums',
+        path: '/hmdl/albums',
         element: (
           <ProtectedRoute role="MediaEditor">
             <AdminAlbums />
@@ -257,7 +257,7 @@ const router = createBrowserRouter([
         ),
       },
       {
-        path: '/admin/albums/new',
+        path: '/hmdl/albums/new',
         element: (
           <ProtectedRoute role="MediaEditor">
             <AdminNewAlbum />
@@ -265,7 +265,7 @@ const router = createBrowserRouter([
         ),
       },
       {
-        path: '/admin/albums/:id',
+        path: '/hmdl/albums/:id',
         element: (
           <ProtectedRoute role="MediaEditor">
             <AdminEditAlbum />
@@ -273,7 +273,7 @@ const router = createBrowserRouter([
         ),
       },
       {
-        path: '/admin/albums/:id/images',
+        path: '/hmdl/albums/:id/images',
         element: (
           <ProtectedRoute role="MediaEditor">
             <AdminAlbumImages />
@@ -283,7 +283,7 @@ const router = createBrowserRouter([
 
       // Events — EventEditor
       {
-        path: '/admin/events',
+        path: '/hmdl/events',
         element: (
           <ProtectedRoute roles={['EventEditor', 'SponsorEditor']}>
             <AdminEvents />
@@ -291,7 +291,7 @@ const router = createBrowserRouter([
         ),
       },
       {
-        path: '/admin/events/new',
+        path: '/hmdl/events/new',
         element: (
           <ProtectedRoute role="EventEditor">
             <AdminNewEvent />
@@ -299,7 +299,7 @@ const router = createBrowserRouter([
         ),
       },
       {
-        path: '/admin/events/:id',
+        path: '/hmdl/events/:id',
         element: (
           <ProtectedRoute role="EventEditor">
             <AdminEditEvent />
@@ -307,7 +307,7 @@ const router = createBrowserRouter([
         ),
       },
       {
-        path: '/admin/events/:id/sponsors',
+        path: '/hmdl/events/:id/sponsors',
         element: (
           <ProtectedRoute roles={['EventEditor', 'SponsorEditor']}>
             <AdminEventSponsors />
@@ -317,7 +317,7 @@ const router = createBrowserRouter([
 
       // Hmdl only
       {
-        path: '/admin/praesidiumleden',
+        path: '/hmdl/praesidiumleden',
         element: (
           <ProtectedRoute role="Hmdl">
             <AdminPraesidiumMembers />
@@ -325,7 +325,7 @@ const router = createBrowserRouter([
         ),
       },
       {
-        path: '/admin/praesidiumleden/:id',
+        path: '/hmdl/praesidiumleden/:id',
         element: (
           <ProtectedRoute role="Hmdl">
             <AdminEditPraesidiumMember />
@@ -333,7 +333,7 @@ const router = createBrowserRouter([
         ),
       },
       {
-        path: '/admin/praesidiumleden/new',
+        path: '/hmdl/praesidiumleden/new',
         element: (
           <ProtectedRoute role="Hmdl">
             <AdminNewPraesidiumMember />
@@ -342,7 +342,7 @@ const router = createBrowserRouter([
       },
 
       {
-        path: '/admin/superschachten',
+        path: '/hmdl/superschachten',
         element: (
           <ProtectedRoute role="Hmdl">
             <AdminSuperSchachten />
@@ -350,7 +350,7 @@ const router = createBrowserRouter([
         ),
       },
       {
-        path: '/admin/superschachten/:id',
+        path: '/hmdl/superschachten/:id',
         element: (
           <ProtectedRoute role="Hmdl">
             <AdminEditSuperSchacht />
@@ -358,7 +358,7 @@ const router = createBrowserRouter([
         ),
       },
       {
-        path: '/admin/superschachten/new',
+        path: '/hmdl/superschachten/new',
         element: (
           <ProtectedRoute role="Hmdl">
             <AdminNewSuperSchacht />
@@ -367,7 +367,7 @@ const router = createBrowserRouter([
       },
 
       {
-        path: '/admin/ereleden',
+        path: '/hmdl/ereleden',
         element: (
           <ProtectedRoute role="Hmdl">
             <AdminEreleden />
@@ -375,7 +375,7 @@ const router = createBrowserRouter([
         ),
       },
       {
-        path: '/admin/ereleden/:id',
+        path: '/hmdl/ereleden/:id',
         element: (
           <ProtectedRoute role="Hmdl">
             <AdminEditErelid />
@@ -383,7 +383,7 @@ const router = createBrowserRouter([
         ),
       },
       {
-        path: '/admin/ereleden/new',
+        path: '/hmdl/ereleden/new',
         element: (
           <ProtectedRoute role="Hmdl">
             <AdminNewErelid />
@@ -392,7 +392,7 @@ const router = createBrowserRouter([
       },
 
       {
-        path: '/admin/lustrumleden',
+        path: '/hmdl/lustrumleden',
         element: (
           <ProtectedRoute role="Hmdl">
             <AdminLustrumMembers />
@@ -400,7 +400,7 @@ const router = createBrowserRouter([
         ),
       },
       {
-        path: '/admin/lustrumleden/:id',
+        path: '/hmdl/lustrumleden/:id',
         element: (
           <ProtectedRoute role="Hmdl">
             <AdminEditLustrumMember />
@@ -408,7 +408,7 @@ const router = createBrowserRouter([
         ),
       },
       {
-        path: '/admin/lustrumleden/new',
+        path: '/hmdl/lustrumleden/new',
         element: (
           <ProtectedRoute role="Hmdl">
             <AdminNewLustrumMember />
@@ -417,7 +417,7 @@ const router = createBrowserRouter([
       },
 
       {
-        path: '/admin/ledengegevens',
+        path: '/hmdl/ledengegevens',
         element: (
           <ProtectedRoute role="Hmdl">
             <AdminMemberDetails />
@@ -425,7 +425,7 @@ const router = createBrowserRouter([
         ),
       },
       {
-        path: '/admin/ledengegevens/:id',
+        path: '/hmdl/ledengegevens/:id',
         element: (
           <ProtectedRoute role="Hmdl">
             <AdminEditMemberDetails />
@@ -433,7 +433,7 @@ const router = createBrowserRouter([
         ),
       },
       {
-        path: '/admin/ledengegevens/new',
+        path: '/hmdl/ledengegevens/new',
         element: (
           <ProtectedRoute role="Hmdl">
             <AdminNewMemberDetails />
@@ -441,7 +441,7 @@ const router = createBrowserRouter([
         ),
       },
       {
-        path: '/admin/ledengegevens/:id/socials',
+        path: '/hmdl/ledengegevens/:id/socials',
         element: (
           <ProtectedRoute role="Hmdl">
             <AdminSocials />
@@ -450,7 +450,7 @@ const router = createBrowserRouter([
       },
 
       {
-        path: '/admin/functies',
+        path: '/hmdl/functies',
         element: (
           <ProtectedRoute role="Hmdl">
             <AdminPraesidiumRoles />
@@ -458,7 +458,7 @@ const router = createBrowserRouter([
         ),
       },
       {
-        path: '/admin/functies/:id',
+        path: '/hmdl/functies/:id',
         element: (
           <ProtectedRoute role="Hmdl">
             <AdminEditPraesidiumRole />
@@ -466,7 +466,7 @@ const router = createBrowserRouter([
         ),
       },
       {
-        path: '/admin/functies/new',
+        path: '/hmdl/functies/new',
         element: (
           <ProtectedRoute role="Hmdl">
             <AdminNewPraesidiumRole />
@@ -475,7 +475,7 @@ const router = createBrowserRouter([
       },
 
       {
-        path: '/admin/socialtypes',
+        path: '/hmdl/socialtypes',
         element: (
           <ProtectedRoute role="Hmdl">
             <AdminSocialTypes />
@@ -483,7 +483,7 @@ const router = createBrowserRouter([
         ),
       },
       {
-        path: '/admin/socialtypes/new',
+        path: '/hmdl/socialtypes/new',
         element: (
           <ProtectedRoute role="Hmdl">
             <AdminNewSocialType />
@@ -491,7 +491,7 @@ const router = createBrowserRouter([
         ),
       },
       {
-        path: '/admin/socialtypes/:id',
+        path: '/hmdl/socialtypes/:id',
         element: (
           <ProtectedRoute role="Hmdl">
             <AdminEditSocialType />
@@ -501,7 +501,7 @@ const router = createBrowserRouter([
 
       // Sponsors — SponsorEditor
       {
-        path: '/admin/sponsors',
+        path: '/hmdl/sponsors',
         element: (
           <ProtectedRoute role="SponsorEditor">
             <AdminSponsors />
@@ -509,7 +509,7 @@ const router = createBrowserRouter([
         ),
       },
       {
-        path: '/admin/sponsors/new',
+        path: '/hmdl/sponsors/new',
         element: (
           <ProtectedRoute role="SponsorEditor">
             <AdminNewSponsor />
@@ -517,7 +517,7 @@ const router = createBrowserRouter([
         ),
       },
       {
-        path: '/admin/sponsors/:id',
+        path: '/hmdl/sponsors/:id',
         element: (
           <ProtectedRoute role="SponsorEditor">
             <AdminEditSponsor />
@@ -525,7 +525,7 @@ const router = createBrowserRouter([
         ),
       },
 
-      { path: '/admin/*', Component: NotFound },
+      { path: '/hmdl/*', Component: NotFound },
     ],
   },
 ]);

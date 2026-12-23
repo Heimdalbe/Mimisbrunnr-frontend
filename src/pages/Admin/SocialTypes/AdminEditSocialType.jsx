@@ -13,7 +13,7 @@ const AdminEditSocialType = () => {
     <div className="admin-page">
       <AsyncData loading={isLoading} error={error}>
         <Breadcrumbs
-          children={[{ link: 'admin' }, { link: 'socialtypes' }, { link: `${socialtype.name}`, isLast: true }]}
+          children={[{ link: 'hmdl' }, { link: 'socialtypes' }, { link: `${socialtype.name}`, isLast: true }]}
         />
 
         <h1>Social Type Wijzigen</h1>

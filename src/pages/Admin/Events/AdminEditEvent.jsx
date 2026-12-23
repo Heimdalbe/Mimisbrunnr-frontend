@@ -12,7 +12,7 @@ const AdminEditEvent = () => {
   return (
     <div className="admin-page">
       <AsyncData loading={isLoading} error={error}>
-        <Breadcrumbs children={[{ link: 'admin' }, { link: 'events' }, { link: `${event.name}`, isLast: true }]} />
+        <Breadcrumbs children={[{ link: 'hmdl' }, { link: 'events' }, { link: `${event.name}`, isLast: true }]} />
 
         <h1>Event Wijzigen</h1>
         <EventForm id={id} action={'put'} event={event} />

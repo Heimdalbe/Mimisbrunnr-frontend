@@ -10,8 +10,8 @@ const AdminEvents = () => {
 
   return (
     <div className="admin-page">
-      <Breadcrumbs children={[{ link: 'admin' }, { link: 'events', isLast: true }]} />
-      <Link className="admin-add-button" to={'/admin/events/new'}>
+      <Breadcrumbs children={[{ link: 'hmdl' }, { link: 'events', isLast: true }]} />
+      <Link className="admin-add-button" to={'/hmdl/events/new'}>
         Toevoegen
       </Link>
       <AsyncData loading={isLoading} error={error}>

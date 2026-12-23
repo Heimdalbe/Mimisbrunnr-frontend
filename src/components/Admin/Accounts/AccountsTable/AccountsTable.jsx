@@ -6,8 +6,8 @@ const AccountsTable = ({ accounts = [] }) => {
       <thead>
         <tr>
           <th>Gebruikersnaam</th>
-          <th>Voornaam</th>
-          <th>Familienaam</th>
+          <th>Naam</th>
+          <th>E-Mail</th>
           <th>Rollen</th>
           <th>Wachtwoord</th>
         </tr>
@@ -16,15 +16,15 @@ const AccountsTable = ({ accounts = [] }) => {
         {accounts.map((a) => (
           <tr key={a.id}>
             <td>
-              <Link to={`/admin/accounts/${a.id}`}>{a.name}</Link>
+              <Link to={`/hmdl/accounts/${a.id}`}>{a.name}</Link>
             </td>
-            <td>{a.firstName || '—'}</td>
-            <td>{a.lastName || '—'}</td>
+            <td>{a.firstName + ' ' + a.lastName || '—'}</td>
+            <td>{a.email || '—'}</td>
             <td>
-              <Link to={`/admin/accounts/${a.id}/roles`}>Rollen beheren</Link>
+              <Link to={`/hmdl/accounts/${a.id}/roles`}>Rollen beheren</Link>
             </td>
             <td>
-              <Link to={`/admin/accounts/${a.id}/password`}>Wachtwoord</Link>
+              <Link to={`/hmdl/accounts/${a.id}/password`}>Wachtwoord</Link>
             </td>
           </tr>
         ))}

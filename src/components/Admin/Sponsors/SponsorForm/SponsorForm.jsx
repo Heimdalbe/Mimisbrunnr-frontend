@@ -67,14 +67,14 @@ const SponsorForm = ({ id = undefined, sponsor = {} }) => {
       ...formData,
     });
 
-    navigate('/admin/sponsors');
+    navigate('/hmdl/sponsors');
   }
 
   async function onDelete() {
     if (!window.confirm('Are you sure you want to delete this sponsor?')) return;
 
     await handleDelete(id);
-    navigate('/admin/sponsors');
+    navigate('/hmdl/sponsors');
   }
 
   return (

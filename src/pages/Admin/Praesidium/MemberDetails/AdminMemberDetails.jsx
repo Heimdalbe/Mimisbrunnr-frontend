@@ -10,8 +10,10 @@ const AdminMemberDetails = () => {
 
   return (
     <div className="admin-page">
-      <Breadcrumbs children={[{ link: 'admin' }, { link: 'ledengegevens', isLast: true }]} />
-      <Link className="admin-add-button" to={'/admin/ledengegevens/new'}>Toevoegen</Link>
+      <Breadcrumbs children={[{ link: 'hmdl' }, { link: 'ledengegevens', isLast: true }]} />
+      <Link className="admin-add-button" to={'/hmdl/ledengegevens/new'}>
+        Toevoegen
+      </Link>
       <AsyncData loading={isLoading} error={error}>
         <div className="admin-table-scroll" role="region" aria-label="Overzicht" tabIndex={0}>
           <MemberDetailsTable members={data.members} />

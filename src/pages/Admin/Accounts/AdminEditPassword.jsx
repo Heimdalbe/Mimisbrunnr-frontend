@@ -13,7 +13,7 @@ const AdminEditPassword = () => {
     <div className="admin-page">
       <AsyncData loading={isLoading} error={error}>
         <Breadcrumbs
-          children={[{ link: 'admin' }, { link: 'accounts' }, { link: `${account.name} > Wachtwoord`, isLast: true }]}
+          children={[{ link: 'hmdl' }, { link: 'accounts' }, { link: `${account.name} > Wachtwoord`, isLast: true }]}
         />
 
         <h1>Wachtwoord Wijzigen</h1>

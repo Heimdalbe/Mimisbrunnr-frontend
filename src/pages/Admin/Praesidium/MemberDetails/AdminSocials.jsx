@@ -32,7 +32,7 @@ const AdminSocials = () => {
       <AsyncData loading={isLoading} error={error}>
         <Breadcrumbs
           children={[
-            { link: 'admin' },
+            { link: 'hmdl' },
             { link: 'ledengegevens' },
             { link: `${data.firstName} ${data.lastName} > Socials`, isLast: true },
           ]}

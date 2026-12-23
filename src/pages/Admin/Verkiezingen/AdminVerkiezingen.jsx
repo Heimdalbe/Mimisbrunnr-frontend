@@ -42,10 +42,10 @@ const AdminVerkiezingen = () => {
                 />
                 Openbaar
               </label>
-              <Link className="vk-knop" to={`/admin/verkiezingen/${v.id}`}>
+              <Link className="vk-knop" to={`/hmdl/verkiezingen/${v.id}`}>
                 Rondes
               </Link>
-              <Link className="vk-knop" to={`/admin/verkiezingen/${v.id}/stemmers`}>
+              <Link className="vk-knop" to={`/hmdl/verkiezingen/${v.id}/stemmers`}>
                 Stemmers
               </Link>
             </>

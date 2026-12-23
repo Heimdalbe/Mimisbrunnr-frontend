@@ -17,7 +17,7 @@ const SponsorTable = ({ sponsors }) => {
         {sponsors.map((s) => (
           <tr>
             <td>
-              <Link to={`/admin/sponsors/${s.id}`}>{s.name}</Link>
+              <Link to={`/hmdl/sponsors/${s.id}`}>{s.name}</Link>
             </td>
             <td>
               <Link to={s.website}>{s.website}</Link>

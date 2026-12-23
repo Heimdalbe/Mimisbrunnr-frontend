@@ -38,7 +38,7 @@ const AdminStemmers = () => {
   return (
     <AsyncData loading={accounts.isLoading || stemmers.isLoading} error={accounts.error || stemmers.error}>
       <div className="verkiezing">
-        <Terug to="/admin/verkiezingen" />
+        <Terug to="/hmdl/verkiezingen" />
         <h1>Stemmers en volmachten</h1>
         <div className="vk-tabel-wrap">
           <table className="vk-tabel">

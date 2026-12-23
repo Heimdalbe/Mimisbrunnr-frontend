@@ -65,7 +65,7 @@ const AdminRonde = () => {
   return (
     <AsyncData loading={isLoading} error={error}>
       <div className="verkiezing">
-        <Terug to={`/admin/verkiezingen/${verkiezingId}`} />
+        <Terug to={`/hmdl/verkiezingen/${verkiezingId}`} />
         <h1>Functies en kandidaten</h1>
         <BeheerLijst
           items={data?.verkiesbareFuncties}

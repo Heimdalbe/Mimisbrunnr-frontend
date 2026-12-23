@@ -16,7 +16,7 @@ const AdminVerkiezing = () => {
   return (
     <AsyncData loading={isLoading} error={error}>
       <div className="verkiezing">
-        <Terug to="/admin/verkiezingen" />
+        <Terug to="/hmdl/verkiezingen" />
         <h1>Rondes beheren</h1>
         <BeheerLijst
           items={data?.rondes}
@@ -35,7 +35,7 @@ const AdminVerkiezing = () => {
                 />
                 Openbaar
               </label>
-              <Link className="vk-knop" to={`/admin/verkiezingen/${verkiezingId}/rondes/${r.id}`}>
+              <Link className="vk-knop" to={`/hmdl/verkiezingen/${verkiezingId}/rondes/${r.id}`}>
                 Functies
               </Link>
             </>

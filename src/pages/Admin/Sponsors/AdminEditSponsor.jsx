@@ -12,7 +12,7 @@ const AdminEditSponsor = () => {
   return (
     <div className="admin-page">
       <AsyncData loading={isLoading} error={error}>
-        <Breadcrumbs children={[{ link: 'admin' }, { link: 'sponsors' }, { link: `${sponsor.name}`, isLast: true }]} />
+        <Breadcrumbs children={[{ link: 'hmdl' }, { link: 'sponsors' }, { link: `${sponsor.name}`, isLast: true }]} />
 
         <h1>Sponsor Wijzigen</h1>
         <SponsorForm id={id} action={'put'} sponsor={sponsor} />

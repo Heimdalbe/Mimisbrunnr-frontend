@@ -14,7 +14,7 @@ const AdminEditErelid = () => {
       <AsyncData loading={isLoading} error={error}>
         <Breadcrumbs
           children={[
-            { link: 'admin' },
+            { link: 'hmdl' },
             { link: 'ereleden' },
             { link: `${member.member?.firstName} ${member.member?.lastName}`, isLast: true },
           ]}

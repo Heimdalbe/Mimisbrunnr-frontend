@@ -48,7 +48,7 @@ const AdminEventSponsors = () => {
       sponsorIds: selectedSponsors,
     });
 
-    navigate('/admin/events');
+    navigate('/hmdl/events');
   }
 
   return (
@@ -58,7 +58,7 @@ const AdminEventSponsors = () => {
           <>
             <Breadcrumbs
               children={[
-                { link: 'admin' },
+                { link: 'hmdl' },
                 { link: 'events' },
                 {
                   link: `${event.name} > Sponsors`,

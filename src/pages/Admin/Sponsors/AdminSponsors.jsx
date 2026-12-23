@@ -10,8 +10,8 @@ const AdminSponsors = () => {
 
   return (
     <div className="admin-page">
-      <Breadcrumbs children={[{ link: 'admin' }, { link: 'sponsors', isLast: true }]} />
-      <Link className="admin-add-button" to={'/admin/sponsors/new'}>
+      <Breadcrumbs children={[{ link: 'hmdl' }, { link: 'sponsors', isLast: true }]} />
+      <Link className="admin-add-button" to={'/hmdl/sponsors/new'}>
         Toevoegen
       </Link>
       <AsyncData loading={isLoading} error={error}>

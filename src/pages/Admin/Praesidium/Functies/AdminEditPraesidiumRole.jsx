@@ -13,7 +13,7 @@ const AdminEditPraesidiumRole = () => {
   return (
     <div className="admin-page">
       <AsyncData loading={isLoading} error={error}>
-        <Breadcrumbs children={[{ link: 'admin' }, { link: 'functies' }, { link: `${data.name}`, isLast: true }]} />
+        <Breadcrumbs children={[{ link: 'hmdl' }, { link: 'functies' }, { link: `${data.name}`, isLast: true }]} />
         <PraesidiumRoleForm id={id} role={data} />
       </AsyncData>
     </div>

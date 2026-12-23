@@ -10,8 +10,8 @@ const AdminSocialTypes = () => {
 
   return (
     <div className="admin-page">
-      <Breadcrumbs children={[{ link: 'admin' }, { link: 'socialtypes', isLast: true }]} />
-      <Link className="admin-add-button" to={'/admin/socialtypes/new'}>
+      <Breadcrumbs children={[{ link: 'hmdl' }, { link: 'socialtypes', isLast: true }]} />
+      <Link className="admin-add-button" to={'/hmdl/socialtypes/new'}>
         Toevoegen
       </Link>
       <AsyncData loading={isLoading} error={error}>

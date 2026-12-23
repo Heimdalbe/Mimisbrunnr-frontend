@@ -75,9 +75,10 @@ function AlbumImages({ id }) {
 
   async function onDelete() {
     if (busy || !selected.length) return;
-    const prompt = selected.length === 1
-      ? 'Deze foto uit het album verwijderen?'
-      : `${selected.length} foto’s uit het album verwijderen?`;
+    const prompt =
+      selected.length === 1
+        ? 'Deze foto uit het album verwijderen?'
+        : `${selected.length} foto’s uit het album verwijderen?`;
     if (!window.confirm(prompt)) return;
 
     setIsDeleting(true);
@@ -96,10 +97,13 @@ function AlbumImages({ id }) {
 
       setSelectedIds(new Set(selected.map((image) => image.id).filter((imageId) => !removed.has(imageId))));
       setFailedCount(selected.length - removed.size);
-      await mutate((album) => album && {
-        ...album,
-        images: (album.images ?? []).filter((image) => !removed.has(image.id)),
-      });
+      await mutate(
+        (album) =>
+          album && {
+            ...album,
+            images: (album.images ?? []).filter((image) => !removed.has(image.id)),
+          }
+      );
     } finally {
       setIsDeleting(false);
     }
@@ -109,12 +113,16 @@ function AlbumImages({ id }) {
     <div className="admin-page">
       <AsyncData loading={isLoading} error={error}>
         <Breadcrumbs
-          children={[{ link: 'admin' }, { link: 'albums' }, { link: `${data.name} > Afbeeldingen`, isLast: true }]}
+          children={[{ link: 'hmdl' }, { link: 'albums' }, { link: `${data.name} > Afbeeldingen`, isLast: true }]}
         />
         <h1>{data.name}</h1>
         <div className="admin-actions">
-          <button disabled={busy} onClick={() => setShowAdd(!showAdd)}>Voeg afbeelding toe</button>
-          <button disabled={busy} onClick={() => setShowImport(true)}>Importeer Imgur-album</button>
+          <button disabled={busy} onClick={() => setShowAdd(!showAdd)}>
+            Voeg afbeelding toe
+          </button>
+          <button disabled={busy} onClick={() => setShowImport(true)}>
+            Importeer Imgur-album
+          </button>
         </div>
         {showAdd && (
           <div className="admin-form">
@@ -122,7 +130,11 @@ function AlbumImages({ id }) {
               Afbeeldings-URL
               <input value={url} onChange={(e) => setUrl(e.target.value)} />
             </label>
-            <div><button disabled={busy || !url.trim()} onClick={onAdd}>Toevoegen</button></div>
+            <div>
+              <button disabled={busy || !url.trim()} onClick={onAdd}>
+                Toevoegen
+              </button>
+            </div>
           </div>
         )}
         {failedCount > 0 && (
@@ -131,7 +143,9 @@ function AlbumImages({ id }) {
         {images.length > 0 ? (
           <>
             <div className="admin-actions">
-              <span aria-live="polite">{selected.length} van {images.length} geselecteerd</span>
+              <span aria-live="polite">
+                {selected.length} van {images.length} geselecteerd
+              </span>
               <button
                 disabled={busy || selected.length === images.length}
                 onClick={() => setSelectedIds(new Set(images.map((image) => image.id)))}
@@ -147,7 +161,9 @@ function AlbumImages({ id }) {
             </div>
             <AlbumImageGrid images={images} selectedIds={selectedIds} onToggle={toggleImage} disabled={busy} />
           </>
-        ) : <p>Dit album bevat nog geen foto’s.</p>}
+        ) : (
+          <p>Dit album bevat nog geen foto’s.</p>
+        )}
       </AsyncData>
 
       {showImport && (

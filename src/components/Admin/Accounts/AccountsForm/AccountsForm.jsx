@@ -45,7 +45,7 @@ const AccountsForm = ({ id = undefined, account = {} }) => {
 
     try {
       await handleSave({ id, ...formData });
-      navigate('/admin/accounts');
+      navigate('/hmdl/accounts');
     } catch (failure) {
       setError(errorMessage(failure));
     }
@@ -55,7 +55,7 @@ const AccountsForm = ({ id = undefined, account = {} }) => {
     if (!window.confirm('Are you sure you want to delete this account?')) return;
 
     await handleDelete(id);
-    navigate('/admin/accounts');
+    navigate('/hmdl/accounts');
   }
 
   return (
@@ -104,7 +104,11 @@ const AccountsForm = ({ id = undefined, account = {} }) => {
           {isMutating ? 'Saving...' : 'Save'}
         </button>
       </div>
-      {error && <p className="error-message" role="alert">{error}</p>}
+      {error && (
+        <p className="error-message" role="alert">
+          {error}
+        </p>
+      )}
     </Form>
   );
 };

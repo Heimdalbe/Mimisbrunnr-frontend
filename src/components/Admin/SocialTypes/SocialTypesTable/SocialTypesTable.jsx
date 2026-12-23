@@ -12,7 +12,7 @@ const SocialTypesTable = ({ socialtypes }) => {
         {socialtypes.map((s) => (
           <tr>
             <td>
-              <Link to={`/admin/socialtypes/${s.id}`}>{s.name}</Link>
+              <Link to={`/hmdl/socialtypes/${s.id}`}>{s.name}</Link>
             </td>
           </tr>
         ))}

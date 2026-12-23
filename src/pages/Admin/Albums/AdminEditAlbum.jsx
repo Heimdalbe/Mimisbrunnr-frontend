@@ -12,7 +12,7 @@ const AdminEditAlbum = () => {
   return (
     <div className="admin-page">
       <AsyncData loading={isLoading} error={error}>
-        <Breadcrumbs children={[{ link: 'admin' }, { link: 'albums' }, { link: `${album.name}`, isLast: true }]} />
+        <Breadcrumbs children={[{ link: 'hmdl' }, { link: 'albums' }, { link: `${album.name}`, isLast: true }]} />
 
         <h1>Album Wijzigen</h1>
         <AlbumForm id={id} action={'put'} album={album} />

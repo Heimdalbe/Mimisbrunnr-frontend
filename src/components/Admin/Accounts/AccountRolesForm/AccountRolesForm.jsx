@@ -89,7 +89,7 @@ const AccountRolesForm = ({ account, assigned, available, onSaved }) => {
       {error && <p role="alert">{error}</p>}
       {saved && <p role="status">Rollen opgeslagen.</p>}
       <div className="admin-roles-actions">
-        <Link to="/admin/accounts">Terug naar accounts</Link>
+        <Link to="/hmdl/accounts">Terug naar accounts</Link>
         <button type="button" onClick={reset} disabled={saving || !changed}>
           Herstellen
         </button>

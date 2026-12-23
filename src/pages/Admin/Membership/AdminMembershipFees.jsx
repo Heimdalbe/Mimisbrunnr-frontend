@@ -40,21 +40,33 @@ const MembershipFeesForm = ({ fees, onSaved }) => {
         <label>
           Eerste lidjaar
           <input
-            type="number" min="0" max="9999.99" step="0.01" required
-            value={firstYearFee} onChange={(event) => setFirstYearFee(event.target.value)}
+            type="number"
+            min="0"
+            max="9999.99"
+            step="0.01"
+            required
+            value={firstYearFee}
+            onChange={(event) => setFirstYearFee(event.target.value)}
           />
         </label>
         <label>
           Volgende jaren (per jaar)
           <input
-            type="number" min="0" max="9999.99" step="0.01" required
-            value={renewalFee} onChange={(event) => setRenewalFee(event.target.value)}
+            type="number"
+            min="0"
+            max="9999.99"
+            step="0.01"
+            required
+            value={renewalFee}
+            onChange={(event) => setRenewalFee(event.target.value)}
           />
         </label>
       </fieldset>
       {error && <p role="alert">{error}</p>}
       {saved && <p role="status">Lidgeld opgeslagen. De homepage toont de nieuwe bedragen.</p>}
-      <button type="submit" disabled={saving}>{saving ? 'Opslaan…' : 'Opslaan'}</button>
+      <button type="submit" disabled={saving}>
+        {saving ? 'Opslaan…' : 'Opslaan'}
+      </button>
     </form>
   );
 };
@@ -64,7 +76,7 @@ const AdminMembershipFees = () => {
 
   return (
     <div className="admin-page">
-      <Breadcrumbs children={[{ link: 'admin' }, { link: 'lidgeld', isLast: true }]} />
+      <Breadcrumbs children={[{ link: 'hmdl' }, { link: 'lidgeld', isLast: true }]} />
       <h1>Lidgeld</h1>
       <p>Pas de jaarlijkse bedragen aan die bij “Hoe word je lid?” op de homepage staan.</p>
       <AsyncData loading={isLoading} error={error}>

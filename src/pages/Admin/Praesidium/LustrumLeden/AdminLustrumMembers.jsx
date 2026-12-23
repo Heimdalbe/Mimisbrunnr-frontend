@@ -10,9 +10,11 @@ const AdminLustrumMembers = () => {
 
   return (
     <div className="admin-page">
-      <Breadcrumbs children={[{ link: 'admin' }, { link: 'lustrumleden', isLast: true }]} />
-      <Link className="admin-add-button" to={'/admin/lustrumleden/new'}>Toevoegen</Link>
-      <AsyncData isLoading={isLoading} error={error} >
+      <Breadcrumbs children={[{ link: 'hmdl' }, { link: 'lustrumleden', isLast: true }]} />
+      <Link className="admin-add-button" to={'/hmdl/lustrumleden/new'}>
+        Toevoegen
+      </Link>
+      <AsyncData isLoading={isLoading} error={error}>
         <div className="admin-table-scroll" role="region" aria-label="Overzicht" tabIndex={0}>
           <PraesidiumMemberTable members={data.lustrumLids} />
         </div>

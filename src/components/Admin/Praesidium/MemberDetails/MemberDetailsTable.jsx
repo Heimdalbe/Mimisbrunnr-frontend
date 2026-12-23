@@ -11,14 +11,18 @@ const MemberDetailsTable = ({ members }) => {
         </tr>
       </thead>
       <tbody>
-        {
-          members.map((m) =>
-            <tr>
-              <td><Link to={`/admin/ledengegevens/${m.id}`}>{m.firstName} {m.lastName}</Link></td>
-              <td><Link to={`/admin/ledengegevens/${m.id}/socials`}>Socials</Link></td>
-            </tr>,
-          )
-        }
+        {members.map((m) => (
+          <tr>
+            <td>
+              <Link to={`/hmdl/ledengegevens/${m.id}`}>
+                {m.firstName} {m.lastName}
+              </Link>
+            </td>
+            <td>
+              <Link to={`/hmdl/ledengegevens/${m.id}/socials`}>Socials</Link>
+            </td>
+          </tr>
+        ))}
       </tbody>
     </table>
   );

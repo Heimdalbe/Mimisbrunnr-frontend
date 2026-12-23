@@ -10,9 +10,11 @@ const AdminSuperSchachten = () => {
 
   return (
     <div className="admin-page">
-      <Breadcrumbs children={[{ link: 'admin' }, { link: 'superschachten', isLast: true }]} />
-      <Link className="admin-add-button" to={'/admin/superschachten/new'}>Toevoegen</Link>
-      <AsyncData isLoading={isLoading} error={error} >
+      <Breadcrumbs children={[{ link: 'hmdl' }, { link: 'superschachten', isLast: true }]} />
+      <Link className="admin-add-button" to={'/hmdl/superschachten/new'}>
+        Toevoegen
+      </Link>
+      <AsyncData isLoading={isLoading} error={error}>
         <div className="admin-table-scroll" role="region" aria-label="Overzicht" tabIndex={0}>
           <PraesidiumMemberTable members={data.schachts} />
         </div>

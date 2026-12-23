@@ -236,7 +236,7 @@
 }
 
 .admin-table-scroll :is(th, td) {
-  padding: 1rem;
+  padding: 0.4rem;
   text-align: left;
   vertical-align: middle;
   border-bottom: 1px solid #e6ebe7;

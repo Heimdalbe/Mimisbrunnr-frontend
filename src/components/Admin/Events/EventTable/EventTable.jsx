@@ -31,7 +31,7 @@ const EventTable = ({ events }) => {
         {events.map((e) => (
           <tr key={e.id}>
             <td>
-              <Link to={`/admin/events/${e.id}`}>{e.name}</Link>
+              <Link to={`/hmdl/events/${e.id}`}>{e.name}</Link>
             </td>
             <td>{e.category}</td>
             <td>{formatDate(e.start)}</td>
@@ -39,7 +39,7 @@ const EventTable = ({ events }) => {
             <td>{eventAudienceLabel(e)}</td>
             <td>{e.published ? <FaCheck /> : <FaXmark />}</td>
             <td>
-              <Link to={`/admin/events/${e.id}/sponsors`}>Sponsors</Link>
+              <Link to={`/hmdl/events/${e.id}/sponsors`}>Sponsors</Link>
             </td>
           </tr>
         ))}

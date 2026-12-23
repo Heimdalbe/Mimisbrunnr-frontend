@@ -12,7 +12,7 @@ const AdminEditAccount = () => {
   return (
     <div className="admin-page">
       <AsyncData loading={isLoading} error={error}>
-        <Breadcrumbs children={[{ link: 'admin' }, { link: 'accounts' }, { link: `${account.name}`, isLast: true }]} />
+        <Breadcrumbs children={[{ link: 'hmdl' }, { link: 'accounts' }, { link: `${account.name}`, isLast: true }]} />
 
         <h1>Account Wijzigen</h1>
         <AccountsForm id={id} action={'put'} account={account} />
